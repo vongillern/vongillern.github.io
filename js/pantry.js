@@ -27,7 +27,7 @@ function initHero() {
   const stage = $('#demo');
   const wide = matchMedia('(min-width: 900px)');
   const sim = createPantrySim($('.pt-canvas', stage), {
-    reduce: REDUCE, onEnd: () => ended(),
+    reduce: REDUCE, onEnd: () => ended(), products: true,
     // On a wide screen, the readout panel covers the right side of the model.
     reserve: () => (wide.matches ? $('.pt-readout', stage).offsetWidth + 24 : 0),
   });
@@ -236,7 +236,7 @@ function initRoute() {
 /* ---------------- Disco ---------------- */
 function initDisco() {
   const fig = $('.pt-stage--disco'), look = $('.pt-look', fig), btn = $('.pt-party');
-  const sim = createPantrySim($('.pt-canvas2', fig), { reduce: REDUCE, onEnd: () => { look.textContent = 'Ready'; btn.disabled = false; } });
+  const sim = createPantrySim($('.pt-canvas2', fig), { reduce: REDUCE, products: true, onEnd: () => { look.textContent = 'Ready'; btn.disabled = false; } });
   let tick = 0;
   // The party starts once by itself, when the model first comes into view.
   if (!REDUCE) {

@@ -258,6 +258,98 @@ export function findZone(text) {
   return best ? { zone: zoneById(best) } : null;
 }
 
+/* ---------------- Products on the shelves (fake, for the eye) ---------------- */
+
+// Sizes of the front face of each kind (meters): [min, max] width, [min, max] height.
+const KINDS = {
+  box: [[0.07, 0.12], [0.14, 0.21]], cereal: [[0.17, 0.2], [0.26, 0.29]], can: [[0.075, 0.08], [0.1, 0.12]],
+  jar: [[0.075, 0.09], [0.11, 0.15]], spice: [[0.04, 0.05], [0.08, 0.1]], bottle: [[0.06, 0.075], [0.2, 0.25]],
+  bag: [[0.13, 0.18], [0.16, 0.21]], canister: [[0.1, 0.12], [0.14, 0.18]], carton: [[0.07, 0.09], [0.18, 0.2]],
+  loaf: [[0.24, 0.28], [0.11, 0.13]], flat: [[0.3, 0.34], [0.05, 0.06]], roll: [[0.11, 0.12], [0.26, 0.28]],
+  pot: [[0.3, 0.32], [0.23, 0.25]], case: [[0.36, 0.4], [0.2, 0.22]],
+};
+// The kinds on each zone. The extra rows fill the shelves that have no zone.
+const STOCK = {
+  'left-5': 'bag box spice spice box', 'left-4': 'jar', 'left-3': 'spice jar spice', 'left-2': 'jar canister', 'left-1': 'canister can',
+  'back-4-cereal': 'cereal', 'back-4-coffee': 'canister bag', 'back-4-broth': 'box canister', 'back-4-wrap': 'flat',
+  'back-3-pasta': 'box bag', 'back-3-crumbs': 'canister box', 'back-3-beans': 'bag', 'back-3-bread': 'loaf bag',
+  'back-2-bars': 'box', 'back-2-snacks': 'carton box', 'back-2-bread': 'loaf', 'back-2-crack': 'box', 'back-2-broth': 'carton',
+  'back-2-cookie': 'box', 'back-1-cans': 'can', 'back-1-chips': 'bag', 'back-1-cheese': 'box',
+  'back-0-soup': 'can', 'back-0-water': 'case', 'back-0-cans2': 'can',
+  'right-3-jars': 'jar', 'right-2': 'pot bag', 'right-1': 'bottle can bottle', 'right-0': 'roll',
+};
+const EXTRA = [['back', 5, 0.05, 0.95, 'box bag box'], ['right', 4, 0, 1, 'box jar'], ['right', 5, 0, 1, 'box bag']];
+const HUES = [8, 28, 44, 140, 200, 220, 280, 340];
+
+// The outline of a front face, from (0, 0) at the bottom left to (w, h). band: a label stripe [y0, y1].
+function shape(kind, w, h) {
+  const R = (pts) => pts.map(([x, y]) => [x * w, y * h]);
+  switch (kind) {
+    case 'can': return { pts: R([[0.1, 0], [0.9, 0], [1, 0.06], [1, 0.94], [0.9, 1], [0.1, 1], [0, 0.94], [0, 0.06]]), band: [0.3, 0.75] };
+    case 'jar': case 'spice': return { pts: R([[0.04, 0], [0.96, 0], [1, 0.05], [1, 0.76], [0.86, 0.84], [0.86, 1], [0.14, 1], [0.14, 0.84], [0, 0.76], [0, 0.05]]), band: [0.25, 0.6], lid: 0.84 };
+    case 'bottle': return { pts: R([[0.05, 0], [0.95, 0], [1, 0.05], [1, 0.58], [0.66, 0.76], [0.66, 1], [0.34, 1], [0.34, 0.76], [0, 0.58], [0, 0.05]]), band: [0.2, 0.45] };
+    case 'bag': {
+      const top = [];
+      for (let i = 0; i <= 8; i++) top.push([1 - i / 8, i % 2 ? 0.94 : 1]);
+      return { pts: R([[0.05, 0], [0.95, 0], [1, 0.45], [0.97, 0.9], ...top, [0.03, 0.9], [0, 0.45]]), band: [0.35, 0.65] };
+    }
+    case 'loaf': {
+      const dome = [];
+      for (let i = 0; i <= 10; i++) { const a = (Math.PI * i) / 10; dome.push([0.5 + 0.5 * Math.cos(a), 0.55 + 0.45 * Math.sin(a)]); }
+      return { pts: R([[0, 0], [1, 0], ...dome, [0, 0]]), band: [0.3, 0.55] };
+    }
+    case 'carton': return { pts: R([[0, 0], [1, 0], [1, 0.86], [0.75, 1], [0.25, 1], [0, 0.86]]), band: [0.35, 0.7] };
+    case 'canister': return { pts: R([[0, 0], [1, 0], [1, 1], [0, 1]]), band: [0.25, 0.7], lid: 0.88 };
+    case 'pot': return { pts: R([[0.06, 0], [0.94, 0], [1, 0.12], [1, 0.66], [0.9, 0.72], [0.7, 0.84], [0.56, 0.86], [0.56, 1], [0.44, 1], [0.44, 0.86], [0.3, 0.84], [0.1, 0.72], [0, 0.66], [0, 0.12]]), band: [0.2, 0.5] };
+    case 'roll': return { pts: R([[0, 0], [1, 0], [1, 1], [0, 1]]), band: [0.48, 0.52] };
+    case 'case': return { pts: R([[0, 0], [1, 0], [1, 1], [0, 1]]), band: [0.4, 0.6] };
+    case 'flat': return { pts: R([[0, 0], [1, 0], [1, 1], [0, 1]]), band: [0.3, 0.7] };
+    default: return { pts: R([[0, 0], [1, 0], [1, 1], [0, 1]]), band: kind === 'cereal' ? [0.35, 0.8] : [0.3, 0.7] };
+  }
+}
+
+function buildProducts() {
+  const rows = ZONES.filter((z) => STOCK[z.id]).map((z) => [z.wall, z.level, z.span[0], z.span[1], STOCK[z.id]]).concat(EXTRA);
+  const out = [];
+  let seed = 1;
+  for (const [wallId, level, s0, s1, kinds] of rows) {
+    const w = WALLS.find((x) => x.id === wallId), len = wallId === 'back' ? BACK : SIDE;
+    const list = kinds.split(' ');
+    let u = s0 * len + 0.02, i = 0;
+    for (;;) {
+      seed++;
+      const kind = list[i++ % list.length], [[w0, w1], [h0, h1]] = KINDS[kind];
+      const fw = lerp(w0, w1, rand(seed, 1)), fh = Math.min(lerp(h0, h1, rand(seed, 2)), SHELF_GAP - 0.09);
+      if (u + fw > s1 * len - 0.02) break;
+      const stack = kind === 'flat' ? 3 : kind === 'can' && level === 0 ? 2 : 1;
+      const d = 0.05 + 0.04 * rand(seed, 3), hue = HUES[Math.floor(rand(seed, 4) * HUES.length)];
+      const { pts, band, lid } = shape(kind, fw, fh);
+      for (let k = 0; k < stack; k++) {
+        const y0 = shelfY(level) + k * (fh + 0.004);
+        // Local (x across, y up) to the pantry, on a plane behind the front edge of the shelf.
+        const at = ([x, y]) => {
+          const p = onWall(w, (u + x) / len, y0 + y);
+          return { x: p.x + w.back[0] * d, y: p.y, z: p.z + w.back[1] * d };
+        };
+        const strip = (a, b) => [[0, a * fh], [fw, a * fh], [fw, b * fh], [0, b * fh]].map(at);
+        out.push({
+          face: pts.map(at), band: band && strip(...band), lid: lid && strip(lid, 1),
+          mid: at([fw / 2, fh / 2]), hue, sat: kind === 'roll' || kind === 'case' ? 0.08 : 0.35 + 0.25 * rand(seed, 5),
+        });
+      }
+      u += fw + 0.008 + 0.015 * rand(seed, 6) + (rand(seed, 7) > 0.9 ? 0.06 : 0);
+    }
+  }
+  return out;
+}
+
+let PRODUCTS = null;
+
+const hsl = (h, s, l) => {
+  const a = s * Math.min(l, 1 - l), f = (n) => { const k = (n + h / 30) % 12; return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); };
+  return [f(0), f(8), f(4)];
+};
+
 /* ---------------- The canvas ---------------- */
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -308,8 +400,13 @@ export function doorView() {
  * Draw the pantry and its LEDs. The show gives the LED colors.
  * opts.reduce: draw still frames only. opts.onEnd: called when a show ends.
  */
-export function createPantrySim(canvas, { reduce = false, onEnd = null, reserve = null } = {}) {
+export function createPantrySim(canvas, { reduce = false, onEnd = null, reserve = null, products = false } = {}) {
   const ctx = canvas.getContext('2d');
+  // The products, far ones first, with their colors (0 to 1): base (in the dark) and albedo (in the light).
+  const goods = products ? (PRODUCTS ||= buildProducts()).map((p) => ({
+    ...p, base: hsl(p.hue, p.sat * 0.6, 0.1), albedo: hsl(p.hue, p.sat, 0.62),
+    near: LEDS.map((q, k) => [k, Math.hypot(q.x - p.mid.x, q.y - p.mid.y, q.z - p.mid.z)]).filter(([, dd]) => dd < 0.6),
+  })).sort((a, b) => view(b.mid)[2] - view(a.mid)[2]) : [];
   let W = 0, H = 0, dpr = 1, scale = 1, ox = 0, oy = 0;
   let show = null, t0 = 0, endT = null, raf = 0, visible = true, last = null;
 
@@ -341,6 +438,21 @@ export function createPantrySim(canvas, { reduce = false, onEnd = null, reserve 
       const a = proj(l.a), b = proj(l.b);
       ctx.strokeStyle = style[l.kind];
       ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    }
+    // The products. Each one takes the light of the LEDs near it.
+    const poly = (ps) => { ctx.beginPath(); ps.forEach((p, i) => { const [x, y] = proj(p); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.closePath(); };
+    const rgb = (c) => `rgb(${Math.round(Math.min(1, c[0]) * 255)},${Math.round(Math.min(1, c[1]) * 255)},${Math.round(Math.min(1, c[2]) * 255)})`;
+    for (const g of goods) {
+      const L = [0, 0, 0];
+      if (colors) for (const [k, dd] of g.near) {
+        const f = gain * Math.exp(-dd / 0.085) * 0.75;
+        L[0] += colors[k * 3] * f; L[1] += colors[k * 3 + 1] * f; L[2] += colors[k * 3 + 2] * f;
+      }
+      const lit = (s) => g.base.map((b, i) => b * s + g.albedo[i] * L[i] * s);
+      poly(g.face); ctx.fillStyle = rgb(lit(1)); ctx.fill();
+      ctx.strokeStyle = 'rgba(232,234,237,.1)'; ctx.stroke();
+      if (g.band) { poly(g.band); ctx.fillStyle = rgb(lit(1.45)); ctx.fill(); }
+      if (g.lid) { poly(g.lid); ctx.fillStyle = rgb(lit(0.6)); ctx.fill(); }
     }
     const unit = scale * 0.016;
     // Brighter LEDs get a larger glow. The sizes are for the eye, not to scale.
