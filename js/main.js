@@ -187,9 +187,8 @@ const LAYOUT = {
   skyline: { span: 7, h: 520, ar: '16 / 9' },
   enigma: { span: 5, h: 520, ar: '4 / 3.6' },
   pantry: { span: 12, h: 560, ar: '16 / 10' },
-  reduction: { span: 4, h: 620, ar: '1 / 0.95' },
+  reduction: { span: 7, h: 620, ar: '1 / 0.95' },
   airplane: { span: 5, h: 620, ar: '3 / 3.3' },
-  sermons: { span: 3, h: 620, ar: '1 / 1' },
 };
 
 // The sizes value for an image that fills a work module.

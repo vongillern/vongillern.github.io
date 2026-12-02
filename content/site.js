@@ -278,29 +278,6 @@ export const site = {
       ],
       links: [{ label: "Play it", href: "https://vongillern.github.io/plane-games/" }],
     },
-    {
-      id: "sermons",
-      name: "Sermon Atlas",
-      year: "2026",
-      kind: "Data · NLP",
-      title: "Four years of sermons. Which parts of the Bible actually get preached?",
-      summary:
-        "163 sermons and 1.1 million words, annotated into 68,370 timestamped mentions, then drawn as star charts and atlases.",
-      problem: "Hand annotation is accurate and slow. 25 sermons took real time; 163 would not.",
-      insight:
-        "Use the hand work as the teacher. Rules and a vocabulary distilled from the 25 hand-annotated sermons tag the rest, and both directions are scored.",
-      result: "93.6% agreement on the same entity and 95.4% on the same category. 273 of 1,189 chapters were ever opened.",
-      metrics: [
-        { value: "1.1M", label: "words" },
-        { value: "68,370", label: "timestamped mentions" },
-        { value: "95.4%", label: "category agreement" },
-      ],
-      stack: ["Python", "Whisper", "AssemblyAI", "Canvas"],
-      media: [
-        { type: "image", src: "assets/shots/sermons-constellation.webp", w: 1200, h: 1200, alt: "A star chart of ideas that travel together." },
-      ],
-      links: [],
-    },
   ],
 
 
