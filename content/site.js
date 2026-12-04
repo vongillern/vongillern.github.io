@@ -236,19 +236,21 @@ export const site = {
       kind: "AI · Visualization",
       title: "Paste a recipe. See what can happen at the same time.",
       summary:
-        "A language model turns a recipe into structured steps. A hand-built layout turns the steps into a flow diagram that shows what can run in parallel.",
+        "A language model turns a recipe into structured steps. A hand-built layout turns the steps into an illustrated flow diagram that shows what can run in parallel.",
       problem: "A recipe is a list, but cooking is a graph. The list hides what you can do while the butter softens.",
       insight:
-        "Validate the model's output against a strict schema, then do the layout by hand: no graph library. Ribbons merge with widths by the square root of their weight and blend their colors.",
-      result: "Diagrams for print and for phones, plus 51 generated ingredient illustrations and a 2,919-ingredient manifest.",
+        "Validate the model's output against a strict schema, then do the layout by hand: no graph library. Each ingredient flows out of its own picture. Ribbon width follows the quantity, so a pinch of salt stays visible beside two cups of flour, and merged ribbons blend their colors toward the color of the dish.",
+      result: "Diagrams for print and for phones, with 313 generated illustrations of ingredients, vessels and dishes. Measuring cups and spoons, filled to the amount, show how much without words. A 2,919-ingredient manifest is ready for the rest of the art.",
       metrics: [
+        { value: "313", label: "generated illustrations" },
         { value: "2,919", label: "ingredients in the manifest" },
         { value: "0", label: "graph libraries" },
       ],
-      stack: ["React", "TypeScript", "zod", "SVG", "OpenRouter"],
+      stack: ["React", "TypeScript", "zod", "SVG", "OpenRouter", "FLUX"],
       media: [
-        { type: "image", src: "assets/shots/reduction-cookies.webp", w: 2400, h: 928, alt: "A flow diagram for chocolate chip cookies on parchment." },
-        { type: "image", src: "assets/shots/reduction-pancakes.webp", w: 2400, h: 960, alt: "A flow diagram for pancakes." },
+        { type: "image", src: "assets/shots/reduction-guacamole.webp", w: 2400, h: 1351, alt: "A flow diagram for guacamole. Avocado, onion, garlic, tomato, lime, cilantro and salt flow out of their pictures and into the bowl." },
+        { type: "image", src: "assets/shots/reduction-art.webp", w: 2400, h: 600, alt: "36 of the 214 generated ingredient pictures, from avocado to basil." },
+        { type: "image", src: "assets/shots/reduction-measures.webp", w: 1600, h: 1305, alt: "The cookie recipe: a measuring cup or spoon beside each ingredient, filled to the amount." },
       ],
       links: [],
     },

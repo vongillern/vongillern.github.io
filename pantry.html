@@ -25,8 +25,8 @@
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/app.min.css?v=467e249115">
-      <link rel="stylesheet" href="css/pantry.min.css?v=dfed9be41d">
+  <link rel="stylesheet" href="css/app.min.css?v=a78172b37d">
+      <link rel="stylesheet" href="css/pantry.min.css?v=6267c472c2">
 </head>
 <body class="pt">
   <a class="skip" href="#main">Skip to content</a>
@@ -132,6 +132,24 @@
           <h2 id="h-loop" class="pt-h2">Five steps from a word to a lit shelf.</h2>
           <p>A wall tablet runs the whole loop in the browser. Each step uses the cheapest thing that works, and the expensive steps happen once per item, not once per question.</p>
         </div>
+        <figure class="pt-footage" id="footage">
+          <div class="pt-stage-bar"><span class="label">The real pantry · one take</span><span class="label num">0:12 · sound on</span></div>
+          <div class="pt-footage-body">
+            <video controls playsinline preload="metadata" poster="assets/shots/pantry-footage-poster.webp" width="1280" height="720" aria-describedby="footage-cap">
+              <source src="assets/shots/pantry-footage.mp4" type="video/mp4">
+              <track kind="captions" src="assets/shots/pantry-footage.vtt" srclang="en" label="English">
+            </video>
+            <ol class="pt-footage-marks">
+              <li><button type="button" data-t="0.8"><b class="num">0:01</b><span>I say <q>Hey Jarvis.</q> The tablet hears its name.</span></button></li>
+              <li><button type="button" data-t="2.9"><b class="num">0:03</b><span>The tablet says <q>I am listening.</q></span></button></li>
+              <li><button type="button" data-t="3.8"><b class="num">0:04</b><span>I say <q>Goldfish.</q></span></button></li>
+              <li><button type="button" data-t="7.0"><b class="num">0:07</b><span>The answer: <q>Back wall, 2nd shelf up, left side.</q> Green LEDs light that spot. Red ripples run toward it.</span></button></li>
+              <li><button type="button" data-t="9.4"><b class="num">0:09</b><span>I go to the green lights, move the cashews, and the goldfish crackers are there.</span></button></li>
+            </ol>
+          </div>
+          <figcaption class="label" id="footage-cap">A phone video of the real shelves and the wall tablet. About 3&nbsp;s from the word to the lit shelf. A blur hides the tablet for the first 3&nbsp;s, because its home screen shows our family calendar.</figcaption>
+        </figure>
+
         <ol class="pt-loop">
           <li>
             <span class="label n">01 · Wake</span>
@@ -434,6 +452,6 @@ level = 0.6 · glow · (0.25 + 0.75 · wave²)</code></pre>
     </div>
   </footer>
 
-  <script type="module" src="js/pantry.min.js?v=5d32a5d2a9"></script>
+  <script type="module" src="js/pantry.min.js?v=18e7f4fd76"></script>
 </body>
 </html>

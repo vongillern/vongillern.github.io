@@ -295,6 +295,24 @@ function initClip() {
 }
 
 /* ---------------- Chapter nav ---------------- */
+function initFootage() {
+  const box = $('#footage');
+  if (!box) return;
+  const v = $('video', box);
+  const items = [...box.querySelectorAll('.pt-footage-marks li')];
+  const marks = items.map((li) => +$('button', li).dataset.t);
+  items.forEach((li, i) => $('button', li).addEventListener('click', () => {
+    v.currentTime = marks[i];
+    v.play().catch(() => {});
+  }));
+  // Mark the step that the video shows now.
+  v.addEventListener('timeupdate', () => {
+    let k = -1;
+    marks.forEach((t, i) => { if (v.currentTime >= t - 0.05) k = i; });
+    items.forEach((li, i) => li.classList.toggle('on', i === k && v.currentTime > 0));
+  });
+}
+
 function initNav() {
   const links = $$('.pt-nav a');
   const io = new IntersectionObserver((entries) => {
@@ -309,5 +327,6 @@ initFinder();
 initRoute();
 initDisco();
 initClip();
+initFootage();
 initNav();
 window.__ready = true;

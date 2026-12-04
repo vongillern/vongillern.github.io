@@ -258,7 +258,8 @@ function previewFor(w) {
   if (lead.type === 'video') return media(lead);
   if (w.id === 'reduction') {
     const imgs = w.media.filter((m) => m.type === 'image').slice(0, 2);
-    return `<div class="sheets">${imgs.map((m) => `<figure class="sheet">${media(m, { sizes: modSizes(w) })}</figure>`).join('')}</div>`;
+    // Each sheet grows by its height-to-width ratio, so both shrink by the same scale to fit the module.
+    return `<div class="sheets">${imgs.map((m) => `<figure class="sheet" style="flex-grow:${Math.round(1000 * m.h / m.w)}">${media(m, { sizes: modSizes(w) })}</figure>`).join('')}</div>`;
   }
   return media(lead, { cls: 'kb', sizes: modSizes(w) });
 }
