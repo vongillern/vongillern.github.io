@@ -186,7 +186,7 @@ const LAYOUT = {
   finityforge: { span: 5, h: 640, ar: '4 / 3.4', screen: true },
   skyline: { span: 7, h: 520, ar: '16 / 9' },
   enigma: { span: 5, h: 520, ar: '4 / 3.6' },
-  pantry: { span: 12, h: 560, ar: '16 / 10' },
+  pantry: { span: 12, h: 620, ar: '16 / 10' },
   reduction: { span: 7, h: 620, ar: '1 / 0.95' },
   airplane: { span: 5, h: 620, ar: '3 / 3.3' },
 };
@@ -202,9 +202,12 @@ function previewFor(w) {
   }
   // Disco Pantry: a live model of the pantry LEDs, and what the tablet heard. Without scripts, the photo shows.
   if (w.sim) {
+    // The live model shows made-up products. The real video beside it shows the real shelves.
+    const real = w.media.find((m) => m.type === 'video');
     return `<div class="pan">
       <div class="pan-view"><canvas class="pan-canvas" aria-hidden="true"></canvas>${media(w.media[0], { cls: 'pan-photo', sizes: '(max-width: 899px) 100vw, 70vw' })}</div>
       <div class="pan-side">
+        ${real ? `<figure class="pan-real"><div class="pan-real-bar"><span class="label">The real pantry</span><span class="label">“Hey Jarvis, goldfish”</span></div>${media(real, { sizes: '(max-width: 899px) 100vw, 420px' })}</figure>` : ''}
         <div class="pan-head"><span class="label">Live model · 184 LEDs</span><span class="chip"><i></i><span class="pan-mode">Guide lights</span></span></div>
         <dl class="pan-read">
           <div><dt class="label">Heard</dt><dd class="pan-heard">“goldfish crackers”</dd></div>
@@ -266,7 +269,7 @@ function previewFor(w) {
 
 // The Disco Pantry module: the model lights one item after the other.
 function pantryModule(root) {
-  const sim = createPantrySim($('.pan-canvas', root), { reduce: REDUCE, onEnd: () => setTimeout(next, 900) });
+  const sim = createPantrySim($('.pan-canvas', root), { reduce: REDUCE, products: true, onEnd: () => setTimeout(next, 900) });
   root.classList.add('live');
   const ITEMS = ['goldfish crackers', 'cereal', 'tomato soup', 'paper towels', 'flour', 'peanut butter'];
   let k = -1;

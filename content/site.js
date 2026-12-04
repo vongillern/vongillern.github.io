@@ -224,6 +224,7 @@ export const site = {
       story: { href: "pantry.html", label: "Read the full case study" },
       media: [
         { type: "image", src: "assets/shots/pantry-doorway.webp", w: 1600, h: 1200, alt: "The pantry from the door: wire shelves on three walls, full of boxes, jars and cans." },
+        { type: "video", src: "assets/shots/pantry-footage-loop.mp4", poster: "assets/shots/pantry-footage-loop-poster.webp", w: 640, h: 360, alt: "The real pantry: Jon says “Hey Jarvis, goldfish”, the tablet answers, and green LEDs light the goldfish crackers." },
         { type: "image", src: "assets/shots/pantry-back-right.webp", w: 1600, h: 1200, alt: "The back and right walls of the pantry, before the LEDs went in." },
         { type: "image", src: "assets/shots/pantry-clip-iso.webp", w: 1300, h: 975, alt: "The 3D-printed clip on two shelf bars, with the LED string in its light hook." },
       ],
@@ -248,8 +249,9 @@ export const site = {
       ],
       stack: ["React", "TypeScript", "zod", "SVG", "OpenRouter", "FLUX"],
       media: [
-        { type: "image", src: "assets/shots/reduction-guacamole.webp", w: 2400, h: 1351, alt: "A flow diagram for guacamole. Avocado, onion, garlic, tomato, lime, cilantro and salt flow out of their pictures and into the bowl." },
+        { type: "image", src: "assets/shots/reduction-cookies-illustrated.webp", w: 2400, h: 1021, alt: "A flow diagram for chocolate chip cookies. Each ingredient flows out of its picture, past a measuring cup or spoon, into the dough and then the cookies." },
         { type: "image", src: "assets/shots/reduction-art.webp", w: 2400, h: 600, alt: "36 of the 214 generated ingredient pictures, from avocado to basil." },
+        { type: "image", src: "assets/shots/reduction-guacamole.webp", w: 2400, h: 1351, alt: "A flow diagram for guacamole. Avocado, onion, garlic, tomato, lime, cilantro and salt flow out of their pictures and into the bowl." },
         { type: "image", src: "assets/shots/reduction-measures.webp", w: 1600, h: 1305, alt: "The cookie recipe: a measuring cup or spoon beside each ingredient, filled to the amount." },
       ],
       links: [],
