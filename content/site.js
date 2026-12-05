@@ -248,6 +248,7 @@ export const site = {
         { value: "0", label: "graph libraries" },
       ],
       stack: ["React", "TypeScript", "zod", "SVG", "OpenRouter", "FLUX"],
+      story: { href: "reduction.html", label: "Read the full case study" },
       media: [
         { type: "image", src: "assets/shots/reduction-cookies-illustrated.webp", w: 2400, h: 1021, alt: "A flow diagram for chocolate chip cookies. Each ingredient flows out of its picture, past a measuring cup or spoon, into the dough and then the cookies." },
         { type: "image", src: "assets/shots/reduction-art.webp", w: 2400, h: 600, alt: "36 of the 214 generated ingredient pictures, from avocado to basil." },

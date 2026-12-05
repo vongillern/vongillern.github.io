@@ -1,0 +1,76 @@
+/* The Reduction case study (reduction.html). It uses the site styles and css/pantry.css too. */
+
+.rx { --paper: #F3EAD9; }
+.rx .pt-h1 { max-width: 13ch; }
+
+/* ---------- A chart in a frame ---------- */
+/* The charts are wide. On a narrow screen the image keeps a readable size and scrolls sideways. */
+.rx-scroll { background: var(--paper); overflow-x: auto; }
+.rx-scroll img { display: block; width: 100%; height: auto; }
+.rx-chart { margin-bottom: clamp(32px, 3.5vw, 52px); }
+.rx-chart--after { margin: clamp(32px, 3.5vw, 52px) 0 0; }
+.rx-chart .pt-cap, .rx-pick .pt-cap { padding-top: 12px; border-top: 1px solid var(--line); text-transform: none; letter-spacing: .02em; font-size: 11.5px; }
+.rx-swipe { display: none; color: var(--muted); }
+
+/* ---------- The recipe picker ---------- */
+.rx-radio { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.rx-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.rx-tabs label {
+  font: 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+  border: 1px solid var(--line-2); padding: 6px 10px; cursor: pointer; transition: color .2s, border-color .2s;
+}
+.rx-tabs label:hover { color: var(--text); border-color: var(--lime); }
+.rx-view { display: none; }
+/* All five charts have the same box, so the page does not jump when the recipe changes. */
+.rx-pick .rx-scroll { aspect-ratio: 2400 / 1342; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
+.rx-say { padding: 14px; border-top: 1px solid var(--line); color: #C3C8CF; font-size: 16px; line-height: 1.55; max-width: 96ch; min-height: 4.6em; }
+.rx-say b { color: var(--text); font-weight: 500; }
+
+#rx-benedict:checked ~ .rx-views [data-r="benedict"],
+#rx-lasagna:checked ~ .rx-views [data-r="lasagna"],
+#rx-ramen:checked ~ .rx-views [data-r="ramen"],
+#rx-tiramisu:checked ~ .rx-views [data-r="tiramisu"],
+#rx-burgers:checked ~ .rx-views [data-r="burgers"] { display: block; }
+
+#rx-benedict:checked ~ .pt-stage-bar label[for="rx-benedict"],
+#rx-lasagna:checked ~ .pt-stage-bar label[for="rx-lasagna"],
+#rx-ramen:checked ~ .pt-stage-bar label[for="rx-ramen"],
+#rx-tiramisu:checked ~ .pt-stage-bar label[for="rx-tiramisu"],
+#rx-burgers:checked ~ .pt-stage-bar label[for="rx-burgers"] { color: #0B0C0E; background: var(--lime); border-color: var(--lime); }
+
+#rx-benedict:focus-visible ~ .pt-stage-bar label[for="rx-benedict"],
+#rx-lasagna:focus-visible ~ .pt-stage-bar label[for="rx-lasagna"],
+#rx-ramen:focus-visible ~ .pt-stage-bar label[for="rx-ramen"],
+#rx-tiramisu:focus-visible ~ .pt-stage-bar label[for="rx-tiramisu"],
+#rx-burgers:focus-visible ~ .pt-stage-bar label[for="rx-burgers"] { outline: 2px solid var(--lime); outline-offset: 3px; }
+
+
+/* ---------- The recipe as text ---------- */
+.rx-doc { border: 1px solid var(--line); background: var(--panel); }
+.rx-doc-body { padding: 20px 22px 6px; }
+.rx-doc-body p { color: var(--muted); font-size: 15px; line-height: 1.65; }
+.rx-doc-body p + p { margin-top: 12px; }
+.rx-doc mark { background: rgba(200, 255, 77, .14); color: var(--text); padding: 1px 3px; box-shadow: inset 0 -1px 0 var(--lime); }
+.rx-doc figcaption { padding: 14px 22px 16px; color: var(--dim); text-transform: none; letter-spacing: .02em; font-size: 11.5px; }
+
+/* ---------- Chapters ---------- */
+.rx-legend { margin-top: 0; }
+.rx-callout { margin-top: clamp(24px, 3vw, 40px); }
+.rx-light img { background: var(--paper); }
+.rx-loop { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rx-status { margin-top: 40px; }
+.rx .pt-time b { color: var(--text); font-weight: 500; }
+.rx q { quotes: "“" "”"; }
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 1100px) {
+  .rx-loop { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rx-loop li:last-child { grid-column: auto; }
+}
+@media (max-width: 899px) {
+  .rx-scroll img { width: 760px; max-width: none; }
+  .rx-pick .rx-scroll { aspect-ratio: auto; display: block; }
+  .rx-say { min-height: 0; font-size: 15px; }
+  .rx-swipe { display: inline; }
+  .rx-loop { grid-template-columns: minmax(0, 1fr); }
+}
