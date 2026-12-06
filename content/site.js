@@ -283,6 +283,36 @@ export const site = {
       ],
       links: [{ label: "Play it", href: "https://vongillern.github.io/plane-games/" }],
     },
+    {
+      id: "truss",
+      name: "Truss",
+      year: "2026",
+      kind: "3D printing · Simulation · Film",
+      title: "A 3D print with the layout of a bridge: two skins and a light web.",
+      summary:
+        "A tool that splits a model into three regions. The slicer then draws two stiff skins, a band of gyroid between them, and an almost empty core.",
+      problem:
+        "A slicer fills a part with one pattern at one density. But the middle of a part is like the middle of a beam: it carries almost no bending load.",
+      insight:
+        "Do not draw the infill. Offset the surface inward two times, and give the slicer the volumes as modifiers in a 3MF file. A slicer draws walls on each side of a region boundary, so the layout sets the wall count exactly: two outer walls, a band, one inner wall.",
+      result:
+        "On a 180 mm test part, the sliced file has 22% less plastic than plain 15% gyroid. A simulation with 262,838 elements gives the same stiffness in bend and in twist. A point load is the weak case: 31%. A tree in the core below the load doubles that for 1 cm³ of plastic. No printed part was tested yet. A three-minute film tells the story, and its prints are pictures from the viewer code of OrcaSlicer.",
+      metrics: [
+        { value: "−22%", label: "plastic, same bend stiffness" },
+        { value: "262,838", label: "elements in the model" },
+        { value: "93", label: "slices in the sweep" },
+        { value: "0", label: "changes to the slicer" },
+      ],
+      stack: ["Python", "NumPy", "SciPy", "pyamg", "3MF", "OrcaSlicer", "libvgcode", "EGL", "three.js"],
+      story: { href: "truss.html", label: "Read the full case study" },
+      media: [
+        { type: "video", src: "assets/shots/truss-film-loop.mp4", poster: "assets/shots/truss-film-loop-poster.webp", w: 1280, h: 720, alt: "A part of the film: the truss print grows on the plate, layer by layer, in the OrcaSlicer preview." },
+        { type: "image", src: "assets/shots/truss-wrap.webp", w: 1920, h: 1080, alt: "The print of a gummy bear, cut open: two outer walls, a band of gyroid, one inner wall, and a core with thin branches." },
+        { type: "image", src: "assets/shots/truss-bend.webp", w: 1920, h: 1080, alt: "The plain print and the truss print bend by the same amount below a load on the belly." },
+        { type: "image", src: "assets/shots/truss-cubic.webp", w: 1920, h: 1080, alt: "Plain gyroid, adaptive cubic and the truss, cut at the same height, with the plastic and the stiffness of each one." },
+      ],
+      links: [],
+    },
   ],
 
 
@@ -468,7 +498,6 @@ export const site = {
     { name: "Fontdex", year: "2026", title: "Every Google Font, measured from its outlines.", detail: "3,101 font files: stems, crossbars and x-heights from 500 scanlines through the H.", data: "content/fontdex.json" },
     { name: "Sculpture slicer", year: "2026", title: "Slice a 28-million-triangle Bernini into a printable relief.", detail: "The browser loads light versions; a Python server cuts the full 1.4 GB mesh with exact, sealed caps.", media: { type: "image", src: "assets/shots/slicer-hero.webp", w: 2400, h: 1500, alt: "A sculpture scan inside a 240 mm cube, ready to slice." }, media2: { type: "image", src: "assets/shots/slicer-inside.webp", w: 2400, h: 1500, alt: "The part of the sculpture inside the cube." } },
     { name: "Spruce Pine", year: "2026", title: "Gifts designed in the browser and printed on a desk.", detail: "Parametric models with circuit-board traces and a spiral notebook insert. STL and two-color 3MF export.", media: { type: "image", src: "assets/shots/spruce-spiral.webp", w: 2400, h: 1500, alt: "A gold spiral coil holds a notebook insert." }, media2: { type: "image", src: "assets/shots/spruce-plate.webp", w: 2400, h: 1500, alt: "A display plate with gold circuit traces between specimen pockets." } },
-    { name: "Truss", year: "2026", title: "A slicer-native gyroid with a real second skin.", detail: "179 cm³ of plastic against 202 cm³ for plain 15% gyroid, proven by slicing.", media: { type: "image", src: "assets/shots/truss-skins.webp", w: 1800, h: 1200, alt: "Shells and cavities for a cube, a sphere and a dumbbell." } },
     { name: "ClubOS", year: "2026", title: "A country-club platform on one immutable ledger.", detail: "Offline point of sale, a race-safe tee sheet, row-level tenancy, 63 tests." },
     { name: "Paper.js → TypeScript", year: "2026", title: "A library migration run by a team of coding agents.", detail: "A dependency graph of 64 tasks and a 526-test safety net." },
     { name: "KV cache chapter", year: "2026", title: "An animated chapter for Brendan Bycroft's LLM Visualization.", detail: "Why prompt caching makes long prompts cheap." },

@@ -189,6 +189,7 @@ const LAYOUT = {
   pantry: { span: 12, h: 620, ar: '16 / 10' },
   reduction: { span: 7, h: 620, ar: '1 / 0.95' },
   airplane: { span: 5, h: 620, ar: '3 / 3.3' },
+  truss: { span: 12, h: 620, ar: '16 / 9' },
 };
 
 // The sizes value for an image that fills a work module.
