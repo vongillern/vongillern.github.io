@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Truss — a 3D print with the layout of a bridge · Jon von Gillern</title>
+  <meta name="description" content="A case study: a tool that gives a 3D print two stiff skins and a light web between them, like a bridge truss. The slicer still draws every line. In the model, a 180 mm part uses 22% less plastic and bends the same amount. A point load is the weak case.">
+  <meta name="theme-color" content="#0B0C0E">
+  <meta name="color-scheme" content="dark">
+  <meta name="author" content="Jon von Gillern">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jon von Gillern">
+  <meta property="og:title" content="Truss: a 3D print with the layout of a bridge">
+  <meta property="og:description" content="Most of the plastic in a 3D print does almost nothing. Put it where the load is.">
+  <meta property="og:image" content="https://vongillern.github.io/assets/og-truss.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A 3D-printed gummy bear, cut open. A band of gyroid infill follows the skin, and the core is almost empty.">
+  <meta property="og:url" content="https://vongillern.github.io/truss.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://vongillern.github.io/assets/og-truss.jpg">
+  <link rel="canonical" href="https://vongillern.github.io/truss.html">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.min.css?v=793c93efad">
+      <link rel="stylesheet" href="css/pantry.min.css?v=6267c472c2">
+  <link rel="stylesheet" href="css/truss.min.css?v=0fae8dbc18">
+</head>
+<body class="pt tr">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grid-overlay" aria-hidden="true"><div class="container"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+
+  <header class="pt-hud">
+    <div class="container">
+      <a class="pt-back label" href="./#work"><span aria-hidden="true">←</span> Jon von Gillern</a>
+      <span class="pt-hud-c label">Case study · <b>Truss</b></span>
+      <nav class="pt-nav label" aria-label="Chapters">
+        <a href="#problem">Problem</a><a href="#idea">Idea</a><a href="#slicer">Slicer</a><a href="#proof">Proof</a><a href="#limits">Limits</a><a href="#film">Film</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="pt-hero" aria-labelledby="tr-title">
+      <div class="container">
+        <div class="rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="sec-head"><span class="label sh">Case study</span><span class="label sh">Truss</span><span class="label">2026 · 3D printing · Simulation · Film</span></div>
+        <div class="pt-hero-copy">
+          <h1 id="tr-title" class="pt-h1">Most of the plastic in a 3D print does almost nothing.</h1>
+          <p class="pt-lede">Truss is a small tool that gives a print the layout of a bridge: two stiff skins, and a light web between them. The slicer still draws every line. In a simulation of a 180&nbsp;mm test part, the print uses 22% less plastic and bends the same amount. The film below tells the story in three minutes. The page below the film has the numbers, and it shows where the idea loses.</p>
+        </div>
+
+        <figure class="pt-footage" id="footage">
+          <div class="pt-stage-bar"><span class="label">The Truss Inside · a film made with code</span><span class="label num">3:23 · sound on</span></div>
+          <div class="pt-footage-body">
+            <video controls playsinline preload="metadata" poster="assets/shots/truss-film-poster.webp" width="1280" height="720" aria-describedby="footage-cap">
+              <source src="assets/shots/truss-film.mp4" type="video/mp4">
+            </video>
+            <ol class="pt-footage-marks">
+              <li><button type="button" data-t="0"><b class="num">0:00</b><span>One lattice, all the way through.</span></button></li>
+              <li><button type="button" data-t="9.1"><b class="num">0:09</b><span>A beam, and then a truss.</span></button></li>
+              <li><button type="button" data-t="41.5"><b class="num">0:41</b><span>What a slicer does.</span></button></li>
+              <li><button type="button" data-t="54.5"><b class="num">0:54</b><span>The truss, wrapped around a part.</span></button></li>
+              <li><button type="button" data-t="89.3"><b class="num">1:29</b><span>The test part: 98&nbsp;cm³ against 76.</span></button></li>
+              <li><button type="button" data-t="102.7"><b class="num">1:42</b><span>Bend it and twist it.</span></button></li>
+              <li><button type="button" data-t="122.7"><b class="num">2:02</b><span>The catch: a point load.</span></button></li>
+              <li><button type="button" data-t="159.7"><b class="num">2:39</b><span>Adaptive cubic, and a tree.</span></button></li>
+            </ol>
+          </div>
+          <figcaption class="label" id="footage-cap">The prints in the film are pictures from the viewer code of OrcaSlicer. Each bend is the result of the simulation. The narrator is a synthetic voice, and the captions are in the picture.</figcaption>
+        </figure>
+
+        <div class="dr-met pt-met">
+          <div><span class="v num">−22%</span><span class="label">plastic, 180 mm part</span></div>
+          <div><span class="v num">104%</span><span class="label">of the bending stiffness</span></div>
+          <div><span class="v num">31%</span><span class="label">under a point load</span></div>
+          <div><span class="v num">0</span><span class="label">changes to the slicer</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pt-sec" id="problem" aria-labelledby="h-problem">
+      <div class="container">
+        <div class="rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="sec-head"><span class="label sh">01</span><span class="label sh">The problem</span><span class="label">Fifteen percent, edge to edge</span></div>
+        <div class="pt-split">
+          <div class="pt-text">
+            <h2 id="h-problem" class="pt-h2">The middle of a beam barely feels the load.</h2>
+            <p>Bend a solid beam. The top gets shorter and the bottom gets longer. The material in the middle does not change its length much, so it carries almost no load. It is there to hold the top and the bottom apart.</p>
+            <p>Bridge builders have known this for centuries. A truss keeps two strips of material far apart, and it connects them with light diagonal members:</p>
+            <ul class="pt-list">
+              <li><b>The chords</b> are the two strips. They carry the bending.</li>
+              <li><b>The webs</b> are the diagonals. They carry the shear, and they hold the chords apart.</li>
+              <li><b>The depth</b> is the distance between the chords. Double the depth, and the truss is four times as stiff.</li>
+            </ul>
+            <p>A slicer does not use any of this. It draws two thin walls, and then it fills all of the remaining volume with one pattern at one density. The middle of the part gets the same plastic as the zone below the skin.</p>
+          </div>
+          <figure class="pt-photo">
+            <img src="assets/shots/truss-beam.webp" srcset="assets/shots/truss-beam-800.webp 800w, assets/shots/truss-beam-1200.webp 1200w, assets/shots/truss-beam.webp 1920w" sizes="(max-width: 899px) 92vw, 46vw" width="1920" height="1080" alt="A frame of the film: a truss with its two chords and the zigzag of webs between them." loading="lazy" decoding="async">
+            <figcaption class="label">A frame of the film. In the film, compression and tension have different colors.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="pt-sec" id="idea" aria-labelledby="h-idea">
+      <div class="container">
+        <div class="rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="sec-head"><span class="label sh">02</span><span class="label sh">The idea</span><span class="label">Read it from the skin to the core</span></div>
+        <div class="pt-intro">
+          <h2 id="h-idea" class="pt-h2">Take the truss, and wrap it around the part.</h2>
+          <p>A flat truss has a top and a bottom. A printed part has a closed surface. So the outer chord is the skin of the part, and the inner chord is a second, thin skin a few millimetres below it.</p>
+        </div>
+        <figure class="pt-stage tr-shot">
+          <div class="pt-stage-bar"><span class="label">A gummy bear, 180 mm long, cut open</span><span class="label">The four parts of the layout</span></div>
+          <img src="assets/shots/truss-wrap.webp" srcset="assets/shots/truss-wrap-800.webp 800w, assets/shots/truss-wrap-1200.webp 1200w, assets/shots/truss-wrap.webp 1920w" sizes="92vw" width="1920" height="1080" alt="A frame of the film: a gummy bear, cut open. A red outer skin, a blue band of gyroid, a green inner wall, and a core with a few yellow branches. A label says that the branches fill 1% of the core volume." loading="lazy" decoding="async">
+        </figure>
+        <div class="pt-grid tr-legend">
+          <div><p class="label">The outer skin</p><p>Two walls, on the exact surface of the model. This is the first chord. The tool never changes the outer mesh.</p></div>
+          <div><p class="label">The band</p><p>Gyroid infill, 5&nbsp;mm deep in the default layout. This is the web. It holds the two chords apart and it carries the shear.</p></div>
+          <div><p class="label">The inner wall</p><p>One wall on the inner side of the band, with two solid layers where that side is level. This is the second chord.</p></div>
+          <div><p class="label">The core</p><p>Lightning infill: thin branches that only hold up the roof. They fill about 1% of the core volume, measured in the G-code.</p></div>
+          <div><p class="label">Thin areas</p><p>Where the part is thinner than two band depths, no core exists. An ear or a neck stays full of gyroid.</p></div>
+          <div><p class="label">Small parts</p><p>The skins grow with the surface, and plain infill grows with the volume. A bear shorter than about 100&nbsp;mm gets no saving.</p></div>
+        </div>
+
+        <div class="pt-intro tr-shapes-intro">
+          <h3 class="tr-h3">Any closed shape gets the same layout.</h3>
+          <p>The tool needs only a closed mesh. I gave it four odd shapes, sliced each one with OrcaSlicer, and cut each print open in the viewer code of the slicer. Read each cut from the outside in: the orange outer walls, the dark red gyroid band, the inner wall, and a core with only a few thin branches. The purple layers close the core at the top and the bottom.</p>
+        </div>
+        <div class="tr-shapes">
+          <figure class="tr-shape">
+            <div class="pt-stage-bar"><span class="label">A bone · 182&nbsp;mm</span><span class="label">Cut at half height</span></div>
+            <img src="assets/shots/truss-shape-bone.webp" srcset="assets/shots/truss-shape-bone-800.webp 800w, assets/shots/truss-shape-bone-1200.webp 1200w, assets/shots/truss-shape-bone.webp 1600w" sizes="(max-width: 899px) 92vw, 46vw" width="1600" height="1000" alt="The sliced print of a bone, cut at half height in the OrcaSlicer viewer. A band of gyroid follows the edge all around. The core in the shaft and the two ends is almost empty, with a few thin branches." loading="lazy" decoding="async">
+            <figcaption><p>A real bone has the same plan: a hard shell, and a light, open core.</p><p class="tr-shape-num"><b>44.7</b> cm³ against 48.6 <span>−8%</span></p></figcaption>
+          </figure>
+          <figure class="tr-shape">
+            <div class="pt-stage-bar"><span class="label">A knot · 178&nbsp;mm</span><span class="label">Cut at half height</span></div>
+            <img src="assets/shots/truss-shape-knot.webp" srcset="assets/shots/truss-shape-knot-800.webp 800w, assets/shots/truss-shape-knot-1200.webp 1200w, assets/shots/truss-shape-knot.webp 1600w" sizes="(max-width: 899px) 92vw, 46vw" width="1600" height="1000" alt="The sliced print of a knot of a 30 mm tube, cut at half height. The cut goes through the tube five times, and each cut shows a ring of skin and gyroid around an empty core." loading="lazy" decoding="async">
+            <figcaption><p>The cut goes through the 30&nbsp;mm tube five times. Each cut shows the full ring: skin, band, inner wall, core.</p><p class="tr-shape-num"><b>130.4</b> cm³ against 146.6 <span>−11%</span></p></figcaption>
+          </figure>
+          <figure class="tr-shape">
+            <div class="pt-stage-bar"><span class="label">A twisted star · 100&nbsp;mm high</span><span class="label">Cut at 55% of the height</span></div>
+            <img src="assets/shots/truss-shape-star.webp" srcset="assets/shots/truss-shape-star-800.webp 800w, assets/shots/truss-shape-star-1200.webp 1200w, assets/shots/truss-shape-star.webp 1600w" sizes="(max-width: 899px) 92vw, 46vw" width="1600" height="1000" alt="The sliced print of a column with a five-point star section that turns as it goes up, cut at 55% of its height. The band follows the outline into each point. The inside is an empty core with a purple floor." loading="lazy" decoding="async">
+            <figcaption><p>The band follows the outline into each point of the star, and the core turns with the column.</p><p class="tr-shape-num"><b>70.1</b> cm³ against 81.4 <span>−14%</span></p></figcaption>
+          </figure>
+          <figure class="tr-shape">
+            <div class="pt-stage-bar"><span class="label">An arch · 150&nbsp;mm across</span><span class="label">Cut along its length</span></div>
+            <img src="assets/shots/truss-shape-arch.webp" srcset="assets/shots/truss-shape-arch-800.webp 800w, assets/shots/truss-shape-arch-1200.webp 1200w, assets/shots/truss-shape-arch.webp 1600w" sizes="(max-width: 899px) 92vw, 46vw" width="1600" height="1000" alt="The sliced print of a round arch, cut in half along its length. An outer and an inner skin follow the curve, with a band of gyroid under each one, and a hollow core between them with a few thin branches." loading="lazy" decoding="async">
+            <figcaption><p>Two chords follow the curve, and the web holds them apart: a truss in the shape of an arch.</p><p class="tr-shape-num"><b>45.0</b> cm³ against 47.6 <span>−5%</span></p></figcaption>
+          </figure>
+        </div>
+        <p class="label tr-note">Plastic from the G-code of OrcaSlicer: the truss against plain gyroid at 15% with two walls, the reference of the bear. The saving is 5 to 14%, less than on the bear, because these parts are thinner. These four shapes have no stiffness simulation, and none was printed.</p>
+      </div>
+    </section>
+
+    <section class="pt-sec" id="slicer" aria-labelledby="h-slicer">
+      <div class="container">
+        <div class="rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="sec-head"><span class="label sh">03</span><span class="label sh">The slicer</span><span class="label">No fork · no plugin · one 3MF file</span></div>
+        <div class="pt-split pt-split--wide">
+          <div class="pt-text">
+            <h2 id="h-slicer" class="pt-h2">The tool does not draw the infill. It tells the slicer where to draw it.</h2>
+            <p>The first version made its own gyroid from voxels. The surface of the part got facets, and the pattern was noisy. The gyroid of the slicer is clean, and it is tuned for the printer. So the tool now writes only volumes.</p>
+            <p>It offsets the surface inward two times, and it puts the two inner volumes into the 3MF file as modifiers. OrcaSlicer or Bambu Studio then draws every wall, every curl of gyroid and every branch.</p>
+            <p>One rule of the slicer makes this work. A slicer draws walls on <b>each side</b> of a boundary between two regions, and each side uses the wall count of its own region. A modifier that says <q>fewer walls here</q> adds walls at its edge. My first layout did that, and it printed three outer walls. The layout now uses the rule on purpose. The table shows the three regions.</p>
+          </div>
+          <div class="tr-side">
+            <div class="pt-callout tr-callout">
+              <p class="label">Design rule</p>
+              <p class="pt-callout-t">Keep the surface exact. Give the slicer volumes, not lines.</p>
+              <p>The ring must be accurate to about 0.1&nbsp;mm. If it is too thin, the slicer draws one wall. If it is too thick, the slicer adds gap fill. So the tool computes exact distances near the surface, and it uses the fast voxel field only for the deep offset.</p>
+            </div>
+            <table class="pt-table tr-regions">
+              <caption class="label">The three regions of one object</caption>
+              <tbody>
+                <tr><td><b>Ring</b><br>The object, from the surface to 0.84 mm</td><td class="num">2 walls</td></tr>
+                <tr><td><b>Band</b><br>A modifier, from the ring to 5 mm</td><td class="num">0 walls</td></tr>
+                <tr><td><b>Core</b><br>A modifier, deeper than 5 mm</td><td class="num">1 wall</td></tr>
+              </tbody>
+              <tfoot><tr><td>Measured in the G-code of a 60 mm cube</td><td class="num">0.21 · 0.60 · 4.72 mm</td></tr></tfoot>
+            </table>
+          </div>
+        </div>
+        <ol class="pt-loop tr-loop">
+          <li>
+            <span class="label n">01 · Mesh</span>
+            <h3>Any closed model</h3>
+            <p>An STL file, or a built-in test shape. The outer mesh goes into the file as it is.</p>
+          </li>
+          <li>
+            <span class="label n">02 · Distance</span>
+            <h3>A field of depths</h3>
+            <p>For each point in the part, the distance to the surface. Voxels of 0.4&nbsp;mm, with exact values near the skin.</p>
+          </li>
+          <li>
+            <span class="label n">03 · Offset</span>
+            <h3>Two inner surfaces</h3>
+            <p>One at the depth of the outer walls, and one at the depth of the band. The deep one is smoothed and made lighter.</p>
+          </li>
+          <li>
+            <span class="label n">04 · 3MF</span>
+            <h3>One object, three regions</h3>
+            <p>The file has the same layout as a file from Bambu Studio. Each region has its own walls and its own infill.</p>
+          </li>
+          <li>
+            <span class="label n">05 · Slice</span>
+            <h3>The usual slicer</h3>
+            <p>Open the file, select a printer, and slice. A slice of the 180&nbsp;mm bear takes 4 to 7&nbsp;seconds.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="pt-sec" id="proof" aria-labelledby="h-proof">
+      <div class="container">
+        <div class="rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="sec-head"><span class="label sh">04</span><span class="label sh">The proof</span><span class="label">Sliced plastic · simulated stiffness</span></div>
+        <div class="pt-intro">
+          <h2 id="h-proof" class="pt-h2">The same stiffness with 22% less plastic. In the model.</h2>
+          <p>The plastic is a fact: it comes from the G-code of the real slicer. The stiffness comes from a simulation with 262,838 elements. No printed part was put on a test bench.</p>
+        </div>
+
+        <div class="tr-charts" role="group" aria-label="Plastic and stiffness of four layouts of the 180 mm bear">
+          <figure class="tr-chart">
+            <figcaption><span class="label">Plastic</span><span class="tr-unit">cm³ in the sliced file · less is better</span></figcaption>
+            <ul>
+              <li style="--v: 98.0"><span>Gyroid 15%</span><i></i><b class="num">98.0</b></li>
+              <li style="--v: 82.4"><span>Adaptive cubic 15%</span><i></i><b class="num">82.4</b></li>
+              <li class="t" style="--v: 76.2"><span>Truss</span><i></i><b class="num">76.2</b></li>
+              <li class="t" style="--v: 77.3"><span>Truss + tree</span><i></i><b class="num">77.3</b></li>
+            </ul>
+          </figure>
+          <figure class="tr-chart">
+            <figcaption><span class="label">Bend</span><span class="tr-unit">held at head and feet, load on the belly</span></figcaption>
+            <ul>
+              <li style="--v: 100"><span>Gyroid 15%</span><i></i><b class="num">100</b></li>
+              <li style="--v: 80"><span>Adaptive cubic 15%</span><i></i><b class="num">80</b></li>
+              <li class="t" style="--v: 104"><span>Truss</span><i></i><b class="num">104</b></li>
+            </ul>
+          </figure>
+          <figure class="tr-chart">
+            <figcaption><span class="label">Twist</span><span class="tr-unit">feet held, torque on the head</span></figcaption>
+            <ul>
+              <li style="--v: 100"><span>Gyroid 15%</span><i></i><b class="num">100</b></li>
+              <li style="--v: 88"><span>Adaptive cubic 15%</span><i></i><b class="num">88</b></li>
+              <li class="t" style="--v: 105"><span>Truss</span><i></i><b class="num">105</b></li>
+            </ul>
+          </figure>
+          <figure class="tr-chart">
+            <figcaption><span class="label">Press</span><span class="tr-unit">back on a table, load on one spot</span></figcaption>
+            <ul>
+              <li style="--v: 100"><span>Gyroid 15%</span><i></i><b class="num">100</b></li>
+              <li style="--v: 73"><span>Adaptive cubic 15%</span><i></i><b class="num">73</b></li>
+              <li class="t" style="--v: 31"><span>Truss</span><i></i><b class="num">31</b></li>
+              <li class="t" style="--v: 63"><span>Truss + tree</span><i></i><b class="num">63</b></li>
+            </ul>
+          </figure>
+        </div>
+        <p class="label tr-note">Stiffness is a percentage of plain gyroid at 15%. All four layouts are the same 180 mm bear with two outer walls. The tree is in <a href="#limits">chapter 05</a>.</p>
+
+        <div class="pt-split tr-proof-split">
+          <figure class="pt-photo">
+            <img src="assets/shots/truss-bend.webp" srcset="assets/shots/truss-bend-800.webp 800w, assets/shots/truss-bend-1200.webp 1200w, assets/shots/truss-bend.webp 1920w" sizes="(max-width: 899px) 92vw, 46vw" width="1920" height="1080" alt="A frame of the film: the plain print and the truss print, each held at its ends with a load on the belly. Plain gyroid: 100% bend stiffness. Truss: 104%." loading="lazy" decoding="async">
+            <figcaption class="label">The bend case in the film. The bend is the result of the simulation, made larger so that you can see it.</figcaption>
+          </figure>
+          <div class="pt-text">
+            <h3 class="tr-h3">The saving grows with the part.</h3>
+            <p>Plain infill grows with the volume of the part. The two skins grow with its surface. So a large part saves more, and a small part saves nothing.</p>
+            <table class="pt-table tr-sizes">
+              <caption class="label">Sliced plastic in cm³ · OrcaSlicer, 0.20 mm layers</caption>
+              <thead><tr><th scope="col">Bear</th><th scope="col" class="num">Gyroid 15%</th><th scope="col" class="num">Truss</th><th scope="col" class="num">Change</th></tr></thead>
+              <tbody>
+                <tr><td>60 mm</td><td class="num">5.9</td><td class="num">6.4</td><td class="num">+8%</td></tr>
+                <tr><td>90 mm</td><td class="num">16.2</td><td class="num">16.4</td><td class="num">+2%</td></tr>
+                <tr><td>120 mm</td><td class="num">33.6</td><td class="num">31.4</td><td class="num">−7%</td></tr>
+                <tr><td>150 mm</td><td class="num">60.4</td><td class="num">51.4</td><td class="num">−15%</td></tr>
+                <tr><td>180 mm</td><td class="num">98.0</td><td class="num">76.2</td><td class="num">−22%</td></tr>
+                <tr><td>200 mm</td><td class="num">130.0</td><td class="num">94.6</td><td class="num">−27%</td></tr>
+              </tbody>
+            </table>
+            <p>Is thin gyroid not the same thing? No. Gyroid at 9.6% uses the same plastic as the truss, and it keeps only 81% of the bending stiffness. The truss keeps 104%.</p>
+          </div>
+        </div>
+
+        <div class="pt-three">
+          <div><p class="label">The simulation</p><p>My own solver: linear elastic, with cubes of 1.2&nbsp;mm. The walls are solid PLA. The infill is a softer solid, and its stiffness follows its density. One load case takes about 45&nbsp;seconds on a desktop computer.</p></div>
+          <div><p class="label">The sweep</p><p>93 slices and 279 simulations: three sizes, three band depths, three band densities and three cores. For bend and twist, a thin band of 3&nbsp;mm at 10% is the lightest layout at each size.</p></div>
+          <div><p class="label">The advisor</p><p>A command reads any model, makes four load cases from its shape, and tests a grid of layouts. It gives the lightest layout that keeps the stiffness that you ask for. If no truss is better, it says <q>plain infill</q>.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pt-sec" id="limits" aria-labelledby="h-limits">
+      <div class="container">
+        <div class="rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="sec-head"><span class="label sh">05</span><span class="label sh">Where it loses</span><span class="label">A point load · adaptive cubic · a tree</span></div>
+        <div class="pt-split">
+          <div class="pt-text">
+            <h2 id="h-limits" class="pt-h2">Push on one small spot, and the truss keeps a third of the stiffness.</h2>
+            <p>A truss is good at a load that the full part carries. A point load is different: it goes into the skin at one location, and the skin has an almost empty core behind it. The truss keeps 31% of the stiffness of plain gyroid there. Thin gyroid with the same plastic keeps 48%.</p>
+            <p>The sweep shows the price of a repair. A layout that also keeps half of the press stiffness needs a band of 5 to 8&nbsp;mm, and then it saves only 7 to 9% of the plastic.</p>
+            <p>So the page says it, and the film says it. A result that hides its weak case is not a result.</p>
+          </div>
+          <figure class="pt-photo">
+            <img src="assets/shots/truss-press.webp" srcset="assets/shots/truss-press-800.webp 800w, assets/shots/truss-press-1200.webp 1200w, assets/shots/truss-press.webp 1920w" sizes="(max-width: 899px) 92vw, 46vw" width="1920" height="1080" alt="A frame of the film: the two prints on a table, each with a load on one spot of the belly. Plain gyroid: 100% press stiffness. Truss: 31%, with almost nothing behind the skin." loading="lazy" decoding="async">
+            <figcaption class="label">The press case in the film: one load on one spot of the belly.</figcaption>
+          </figure>
+        </div>
+
+        <div class="tr-pair">
+          <figure class="pt-photo">
+            <img src="assets/shots/truss-cubic.webp" srcset="assets/shots/truss-cubic-800.webp 800w, assets/shots/truss-cubic-1200.webp 1200w, assets/shots/truss-cubic.webp 1920w" sizes="(max-width: 899px) 92vw, 46vw" width="1920" height="1080" alt="A frame of the film: three cut prints side by side. Plain gyroid, adaptive cubic and the truss, with the plastic and the stiffness of each one." loading="lazy" decoding="async">
+            <figcaption class="label">Plain gyroid, adaptive cubic and the truss: the same bear, cut at the same height.</figcaption>
+          </figure>
+          <figure class="pt-photo">
+            <img src="assets/shots/truss-tree.webp" srcset="assets/shots/truss-tree-800.webp 800w, assets/shots/truss-tree-1200.webp 1200w, assets/shots/truss-tree.webp 1920w" sizes="(max-width: 899px) 92vw, 46vw" width="1920" height="1080" alt="A frame of the film: the truss print with an empty core, 31%, and the truss print with a tree in the shape of an hourglass below the load, 63%." loading="lazy" decoding="async">
+            <figcaption class="label">A double tree in the core, from the bottom chord to the top chord, below the load.</figcaption>
+          </figure>
+        </div>
+        <div class="pt-two tr-two">
+          <div>
+            <p class="label">Adaptive cubic: the infill that is made for this</p>
+            <p>Adaptive cubic makes small cells near the surface and large cells in the middle. On the same bear it saves 16% of the plastic, but it gives up a fifth of the bending stiffness. I measured its fill in the G-code: 10 to 11% in the first 6&nbsp;mm. Its cells are too large to make a stiff layer below the skin of a body that is 55&nbsp;mm thick. It does take a point load better than the truss: 73% against 31%.</p>
+          </div>
+          <div>
+            <p class="label">A tree: when you know where the load is</p>
+            <p>A denser core puts plastic in all of the core, and the load is in one location. A double tree puts the plastic on the load path: wide on the bottom chord, a narrow trunk in the middle, and wide again below the top chord. It costs 1&nbsp;cm³ of plastic, and the stiffness below the load doubles: from 31% to 63%. At 25&nbsp;mm from the tree the effect is small: 37% against 28%.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pt-sec" id="film" aria-labelledby="h-film">
+      <div class="container">
+        <div class="rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="sec-head"><span class="label sh">06</span><span class="label sh">The film</span><span class="label">3 minutes 23 seconds · 6,098 frames</span></div>
+        <div class="pt-intro">
+          <h2 id="h-film" class="pt-h2">The prints in the film are the real slicer preview.</h2>
+          <p>The first cut of the film drew the prints with my own shader. It looked like a drawing of a print. A person who prints knows the look of the preview in the slicer, so the film now uses that code.</p>
+        </div>
+        <div class="pt-three tr-film">
+          <div><p class="label">The viewer, without a window</p><p>OrcaSlicer draws its preview with a small library. I built only that library, and I gave it a graphics context that has no window. A job file gives it a camera, a cut and a print progress, and it gives a picture back in 0.15&nbsp;seconds.</p></div>
+          <div><p class="label">4,240 pictures</p><p>The scene of the film is code: each frame is a function of time. For each frame, the scene lists the pictures that it needs. Each picture is drawn at three times its size and then made smaller, because a layer is thinner than a pixel.</p></div>
+          <div><p class="label">The bend is the simulation</p><p>One change to the shaders of the viewer moves each point of the print by the result of the simulation. So the print in the film bends where the model bends, and the colors of the lines stay those of the slicer.</p></div>
+        </div>
+        <figure class="pt-stage tr-shot tr-shot--after">
+          <div class="pt-stage-bar"><span class="label">A frame of the film</span><span class="label">Layer 172 of 275 · the picture of the Preview tab</span></div>
+          <img src="assets/shots/truss-print.webp" srcset="assets/shots/truss-print-800.webp 800w, assets/shots/truss-print-1200.webp 1200w, assets/shots/truss-print.webp 1920w" sizes="92vw" width="1920" height="1080" alt="A frame of the film: the truss print at layer 172 of 275, with the line colors of the OrcaSlicer preview. The band of gyroid follows the skin, and the core is almost empty." loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <section class="pt-sec" id="status" aria-labelledby="h-status">
+      <div class="container">
+        <div class="rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="sec-head"><span class="label sh">07</span><span class="label sh">Where it stands</span><span class="label">Three versions · June to December 2026</span></div>
+        <h2 id="h-status" class="pt-h2 pt-h2--solo">This is a model, not a test bench.</h2>
+        <ol class="pt-time">
+          <li><span class="label num">Jun 19</span><p><b>Voxels.</b> The tool carved its own gyroid sandwich into an STL file. The surface got facets, and the pattern was noisy.</p></li>
+          <li><span class="label num">Jun 20</span><p><b>Slicer infill.</b> A 3MF file with a hollow core, and the gyroid of the slicer. Real slices gave the first plastic numbers.</p></li>
+          <li><span class="label num">Dec 3</span><p><b>Regions.</b> The layout with three regions and a controlled wall count. The simulation, the sweep and the advisor.</p></li>
+          <li><span class="label num">Dec 5</span><p><b>Honest numbers.</b> A closed inner shell, the true lightning core, adaptive cubic, the tree, and the film.</p></li>
+        </ol>
+        <div class="pt-two tr-status">
+          <div>
+            <p class="label">What it does today</p>
+            <ul class="pt-list">
+              <li>It turns any closed mesh into a 3MF file that OrcaSlicer and Bambu Studio open.</li>
+              <li>It recommends a layout for a model and a stiffness that you want to keep.</li>
+              <li>It can put a tree in the core, below a load that you name.</li>
+            </ul>
+          </div>
+          <div>
+            <p class="label">What it does not do yet</p>
+            <ul class="pt-list">
+              <li>No printed part was tested. The stiffness numbers come from the model only.</li>
+              <li>The model gives stiffness. It does not give a break load, and it has no buckling and no layer adhesion.</li>
+              <li>The plastic numbers come from one shape. The tree was sliced, but it was not printed.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="dr-stack pt-stack">
+          <span>Python</span><span>NumPy</span><span>SciPy</span><span>trimesh</span><span>pyamg</span><span>3MF</span><span>OrcaSlicer</span><span>libvgcode</span><span>EGL</span><span>three.js</span><span>ElevenLabs</span>
+        </div>
+        <a class="pt-backlink" href="./#work"><span aria-hidden="true">←</span> Back to all work</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container">
+      <p class="f-l label">© 2026 Jon von Gillern</p>
+      <p class="f-r label">Set in Geist and Geist Mono · The images are frames of the film</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/truss.min.js?v=7a19443bad"></script>
+</body>
+</html>
