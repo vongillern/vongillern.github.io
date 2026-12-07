@@ -42,8 +42,8 @@ export const site = {
       "The deep end is where I do my best work.",
     ],
     intro:
-      "I go after the problems that other people call unsolvable. I get thrown in the deep end, I become the expert fast, and I ship. Type, cardiology, maize genomics, building lighting, and now AI.",
-    short: "Engineer and inventor. 28 years of hard problems, from fonts to genomes to AI.",
+      "For 28 years I've been dropped into fields I didn't know, learned them fast, and shipped: type, cardiology, maize genomics, building lighting, and now AI.",
+    short: "Engineer and inventor. 28 years across type, healthcare, genomics, lighting and AI.",
   },
 
   // Proof points. Every value is from the resume or from the project folders.
@@ -65,13 +65,13 @@ export const site = {
       name: "Room Scale",
       year: "2026",
       kind: "AI · Computer vision",
-      title: "One photo in. A true-scale room out.",
+      title: "Virtual staging at true scale, from one photo.",
       summary:
-        "AI staging tools paint furniture with no idea of size: sofas that would never fit through the door. Room Scale measures the room first.",
+        "AI staging tools paint furniture with no sense of size, like sofas that would never fit through the door. Room Scale measures the room first.",
       problem:
         "Diffusion models make pretty rooms with no scale. A listing photo needs furniture that would actually fit.",
       insight:
-        "One photo holds enough clues to recover real size: the floor plane, a door, an outlet plate. It is the same monocular idea as my original Virtual Staging app, rebuilt with modern models.",
+        "One photo has enough clues to recover real size: the floor plane, a door, an outlet plate. It's the monocular approach from my old Virtual Staging app, rebuilt with current models.",
       result:
         "SAM 3 segments the room and Apple Depth Pro measures it. A RANSAC floor plane and a weighted median of known-size objects fix the scale. Then a one-foot floor grid and the ceiling height go down, templates place the furniture at true size, and image models paint it.",
       metrics: [
@@ -110,13 +110,13 @@ export const site = {
       name: "FinityForge",
       year: "2026",
       kind: "3D · CAD · AI",
-      title: "Design storage bins in live 3D. Or photograph an object and get a model back.",
+      title: "Design Gridfinity bins in live 3D, or photograph an object and get a CAD model.",
       summary:
-        "A no-render-button designer for Gridfinity bins: drag, snap and resize on a real printer bed, then export STL or multi-color 3MF.",
+        "A Gridfinity bin designer that updates as you drag, snap and resize on a real printer bed, then exports STL or multi-color 3MF.",
       problem:
         "Gridfinity is a great open storage system, but a custom bin means CAD software or a pile of remixed files.",
       insight:
-        "You do not need a CAD kernel. Watertight meshes can be generated live while you drag. For the photo scan, the language model only proposes a shape; a deterministic optimizer does the fitting.",
+        "It skips the CAD kernel and generates watertight meshes live while you drag. For the photo scan, a language model only proposes a shape; a deterministic optimizer does the fitting.",
       result:
         "Dividers, embossed labels, magnet holes, multi-plate layouts, filament cost, share by URL. The photo-to-CAD path traces silhouettes, proposes a parametric tree, and fits it to rendered silhouettes with no model in the loop.",
       metrics: [
@@ -141,13 +141,13 @@ export const site = {
       name: "Claude Skyline",
       year: "2026",
       kind: "Developer tools · Data viz",
-      title: "Where did every token go? A city built from an AI agent's work.",
+      title: "A 3D city of an AI agent's API calls, to show where the tokens went.",
       summary:
         "Each API call is a tower. Height is output, footprint is input, the shell is cache read, the glow is cache write. Subagents get their own streets.",
       problem:
         "Agent sessions cost real money, and a transcript file tells you almost nothing about where it went.",
       insight:
-        "Make cost physical. A skyline shows at a glance which calls were expensive, what was cached, and when a subagent went off on its own.",
+        "A skyline shows at a glance which calls were expensive, what was cached, and when a subagent went off on its own.",
       result:
         "A streaming extractor dedupes calls, prices cache reads and writes correctly, and rebuilds the subagent tree. 59 sessions load in 2 s cold and 0.2 s warm.",
       metrics: [
@@ -167,15 +167,15 @@ export const site = {
       name: "Optical Enigma",
       year: "2026",
       kind: "Optics · CAD · Film",
-      title: "An Enigma machine with no wires. Every letter travels as light.",
+      title: "A 3D-printed Enigma machine that routes every letter through optical fibre.",
       summary:
-        "A 3D-printed Enigma I with one laser, a mirror on every key, and 78 plastic fibres in three rotors. The CAD is code, and so is the film that explains it.",
+        "A 3D-printed Enigma I with one laser, a mirror on every key, and 78 plastic fibres in three rotors. The CAD and the explainer film are both code.",
       problem:
-        "An Enigma hides its work. The scramble happens in brass contacts and wires inside the rotors, where nobody can see it.",
+        "On a real Enigma, the scrambling happens in brass contacts and wires inside the rotors, out of sight.",
       insight:
-        "Carry each letter as light, in side-glow fibre, and the path shows itself. One laser is enough: each key lever carries a small mirror on a mast, and a pressed key swings its mirror into the beam and turns the light down into the fibre of its letter. One laser, 26 inputs: an optical multiplexer.",
+        "Side-glow fibre makes the path of each letter visible. One laser serves all 26 keys: each key lever carries a small mirror on a mast, and pressing the key swings the mirror into the beam and sends the light down that letter's fibre.",
       result:
-        "The machine is modelled in code with three.js and manifold-3d, so every STL is a printable solid. Rotors I to V have the real wirings, the reflector is 13 loops of fibre, and the pawls make the real double step, tested over 750 key presses. The mirror of the pressed key covers its own lamp, so a letter never becomes itself, as on the real machine. The parts print flat, without supports, in about a day on one printer.",
+        "The machine is modelled in code with three.js and manifold-3d, so every STL is a printable solid. Rotors I to V have the real wirings, the reflector is 13 loops of fibre, and the pawls make the real double step, tested over 750 key presses. The pressed key's mirror covers its own lamp, so a letter never encrypts to itself, as on the real machine. The parts print flat, without supports, in about a day on one printer.",
       metrics: [
         { value: "1", label: "laser for 26 keys" },
         { value: "78", label: "fibres in three rotors" },
@@ -202,15 +202,15 @@ export const site = {
       name: "Disco Pantry",
       year: "2026",
       kind: "Voice · LEDs · AI",
-      title: "Say the item. The shelf lights up, and red ripples lead you to it.",
+      title: "Name an item, and the pantry shelf where it goes lights up.",
       summary:
-        "A wall tablet and 184 LEDs on the wire shelves of our pantry. A kid says \u201cHey Jarvis, goldfish crackers\u201d, and the right spot lights up.",
+        "A wall tablet and 184 LEDs on our pantry shelves. A kid says \u201cHey Jarvis, goldfish crackers\u201d and the right spot lights up.",
       problem:
-        "Thirty places on three walls of shelves, and kids who put things wherever there is a gap. Labels do not help a kid with an armful of boxes.",
+        "Thirty spots on three walls of shelves, and kids who put things wherever there's a gap. Labels don't help a kid holding an armful of boxes.",
       insight:
-        "Make the shelf the answer, not the screen. The tablet knows the 3D position of every LED, so all the other LEDs can point at the zone: red ripples move in to it from every side. And the AI never says \u201cI do not know\u201d: it always chooses, and a correction is remembered.",
+        "The answer shows up on the shelf itself. The tablet knows every LED's 3D position, so the other LEDs send red ripples toward the zone from every side. The AI never says \u201cI don't know\u201d: it always picks a zone, and corrections are remembered.",
       result:
-        "The wake word runs on the tablet for free. An audio model writes down the words for less than $0.001, and learned words skip the AI. The tablet streams full LED frames to WLED about 20 times each second. A camera finds all 200 LEDs by making each one blink its own number in binary. A parametric 3D-printed clip snaps the string onto the wire shelves. About $70 of parts, built in two weeks. And a disco button.",
+        "The wake word runs free on the tablet. An audio model transcribes the item for under $0.001, and learned words skip the AI. The tablet streams full LED frames to WLED about 20 times a second. A camera maps all 200 LEDs by having each one blink its own number in binary, and a parametric 3D-printed clip holds the string on the wire shelves. About $70 of parts and two weeks of work, plus a disco button.",
       metrics: [
         { value: "184", label: "LEDs on 4 shelves" },
         { value: "$0", label: "to hear \u201cHey Jarvis\u201d" },
@@ -235,13 +235,13 @@ export const site = {
       name: "Reduction",
       year: "2026",
       kind: "AI · Visualization",
-      title: "Paste a recipe. See what can happen at the same time.",
+      title: "Recipes as flow diagrams that show what can happen at the same time.",
       summary:
         "A language model turns a recipe into structured steps. A hand-built layout turns the steps into an illustrated flow diagram that shows what can run in parallel.",
-      problem: "A recipe is a list, but cooking is a graph. The list hides what you can do while the butter softens.",
+      problem: "Recipes are written as lists, but cooking steps overlap. A list hides what you can do while the butter softens.",
       insight:
-        "Validate the model's output against a strict schema, then do the layout by hand: no graph library. Each ingredient flows out of its own picture. Ribbon width follows the quantity, so a pinch of salt stays visible beside two cups of flour, and merged ribbons blend their colors toward the color of the dish.",
-      result: "Diagrams for print and for phones, with 313 generated illustrations of ingredients, vessels and dishes. Measuring cups and spoons, filled to the amount, show how much without words. A 2,919-ingredient manifest is ready for the rest of the art.",
+        "The model's output is checked against a strict schema, and the layout is my own code, with no graph library. Each ingredient flows out of its own picture. Ribbon width follows the quantity, so a pinch of salt stays visible beside two cups of flour, and merged ribbons blend their colors toward the color of the dish.",
+      result: "Diagrams for print and for phones, with 313 generated illustrations of ingredients, vessels and dishes. Measuring cups and spoons filled to the amount show quantities without text. A 2,919-ingredient manifest is ready for the rest of the art.",
       metrics: [
         { value: "313", label: "generated illustrations" },
         { value: "2,919", label: "ingredients in the manifest" },
@@ -265,9 +265,9 @@ export const site = {
       title: "Thirteen games that work at 35,000 feet.",
       summary:
         "A hub and thirteen games, six of them in 3D, each an installable app that runs with no network at all.",
-      problem: "Offline web apps fail in quiet ways. Four of five regressions here were service-worker bugs.",
+      problem: "Offline web apps fail silently. Four of five regressions here were service-worker bugs.",
       insight:
-        "Make the rules a check, not a habit. A script enforces every offline invariant, and the game rules are pure modules that test in milliseconds.",
+        "A script enforces every offline invariant, and the game rules are pure modules that test in milliseconds.",
       result: "A Playwright smoke test opens every game, then opens it again with the network cut.",
       metrics: [
         { value: "13", label: "offline games" },
@@ -288,18 +288,18 @@ export const site = {
       name: "Truss",
       year: "2026",
       kind: "3D printing · Simulation · Film",
-      title: "A 3D print with the layout of a bridge: two skins and a light web.",
+      title: "3D-print infill laid out like a bridge truss: two stiff skins and a light web.",
       summary:
         "A tool that splits a model into three regions. The slicer then draws two stiff skins, a band of gyroid between them, and an almost empty core.",
       problem:
-        "A slicer fills a part with one pattern at one density. But the middle of a part is like the middle of a beam: it carries almost no bending load.",
+        "A slicer fills a part with one pattern at one density, but the middle of a part, like the middle of a beam, carries little bending load.",
       insight:
-        "Do not draw the infill. Offset the surface inward two times, and give the slicer the volumes as modifiers in a 3MF file. A slicer draws walls on each side of a region boundary, so the layout sets the wall count exactly: two outer walls, a band, one inner wall.",
+        "The tool offsets the surface inward twice and hands the slicer the inner volumes as modifiers in a 3MF file, so the slicer draws all the infill. Slicers draw walls on each side of a region boundary, so the layout sets the wall count exactly: two outer walls, a band, one inner wall.",
       result:
-        "On a 180 mm test part, the sliced file has 22% less plastic than plain 15% gyroid. A simulation with 262,838 elements gives the same stiffness in bend and in twist. A point load is the weak case: 31%. A tree in the core below the load doubles that for 1 cm³ of plastic. No printed part was tested yet. A three-minute film tells the story, and its prints are pictures from the viewer code of OrcaSlicer.",
+        "On a 240 mm test part, the sliced file uses 34% less plastic than plain 15% gyroid. A 623,075-element simulation gives the same bending stiffness with the part held by the head, and 96% in twist. A point load is the weak case at 20%; a tree in the core under the load raises that to 45% for 2 cm³ of plastic. No printed part has been tested. A 4K film explains it, with the prints rendered by OrcaSlicer's preview code.",
       metrics: [
-        { value: "−22%", label: "plastic, same bend stiffness" },
-        { value: "262,838", label: "elements in the model" },
+        { value: "−34%", label: "plastic, same bend stiffness" },
+        { value: "623,075", label: "elements in the model" },
         { value: "93", label: "slices in the sweep" },
         { value: "0", label: "changes to the slicer" },
       ],
@@ -322,8 +322,8 @@ export const site = {
   // The posters and the short silent loops are in assets/shots (tools/build_assets.py).
   screening: {
     host: "https://vongillern.blob.core.windows.net/public/",
-    title: "The caption is the scene.",
-    lede: "Films made with code. Each frame is a function of time, so a browser can render it exactly, one frame at a time. Press play for sound.",
+    title: "Films made with code.",
+    lede: "Each frame is a function of time, so a browser renders it exactly, frame by frame. Press play for sound.",
     films: [
       {
         id: "enigma",
@@ -335,7 +335,7 @@ export const site = {
         date: "November 14, 2026",
         voice: "A synthetic narrator (ElevenLabs v4)",
         quote: "“No wire carries a single letter. Every letter travels as light.”",
-        made: "A two-minute explainer of the Optical Enigma: some history, the rotors, the fibres, the one-laser keyboard, and what is different from the real Enigma I. Every part on screen is the real CAD model, and every move comes from its code: the key strokes, the pawls and the double step, the fibre routes and the light path. The letters on the lamps are what the machine gives for those keys, and the crib WETTERBERICHT slides along real cipher text.",
+        made: "A two-minute explainer of the Optical Enigma: some history, the rotors, the fibres, the one-laser keyboard, and how it differs from the real Enigma I. Every part on screen is the actual CAD model, and every motion comes from its code: the key strokes, the pawls and the double step, the fibre routes and the light path. The lamps show what the machine really outputs for those keys, and the crib WETTERBERICHT slides along real ciphertext.",
         picture: "three.js with the meshes of the real CAD, bloom on the light only, IBM Plex type",
         sound: "A synthetic narrator, music, and key sounds on the real key presses, from ElevenLabs",
         services: "ElevenLabs v4, Eleven Music, ElevenLabs Sound Effects, Gemini, Claude",
@@ -354,9 +354,9 @@ export const site = {
       id: "humaneyesonly",
       name: "HumanEyesOnly",
       status: "Acquired by Monotype",
-      title: "Readable by people. Gibberish to machines.",
+      title: "A font that scrambles copied text.",
       summary:
-        "A scrambled font makes a PDF that you can read and a computer cannot. Copy the text and you paste noise. It started as my side project; Monotype bought it and hired me.",
+        "A scrambled font makes a PDF that reads normally on screen, but copying the text gives you noise. It started as my side project; Monotype bought it and hired me.",
       media: { type: "image", src: "assets/shots/humaneyesonly.webp", w: 2560, h: 1280, alt: "HumanEyesOnly: 'Your eyes see' a name and number; 'Your computer sees' scrambled characters." },
       link: { label: "humaneyesonly.com", href: "https://www.humaneyesonly.com" },
       demo: { see: "Name: Satoshi Nakamoto", bot: "ƐコϘおᆵ グゆƨᄰɵっӊ" },
@@ -367,13 +367,13 @@ export const site = {
       status: "Provisional patent application",
       title: "About 10,000 measurements of a typeface.",
       summary:
-        "The average, spread, minimum and maximum of every stroke's width and angle, plus hundreds of qualitative features. A typeface becomes data that a model can learn from.",
+        "The average, spread, minimum and maximum of every stroke's width and angle, plus hundreds of qualitative features, so a model can learn from typefaces as data.",
     },
     {
       id: "glyphs",
       name: "Glyph generation",
       status: "Started the GenAI team",
-      title: "Draw a few letters. Get the whole alphabet.",
+      title: "A full character set from a few drawn letters.",
       summary:
         "From a small set of designed glyphs, usually the words “Hamburger” or “Adhesion”, generate the rest of the Adobe Latin-2 character set.",
       demo: { seed: ["Hamburger", "Adhesion"] },
@@ -384,13 +384,13 @@ export const site = {
       status: "Provisional patent application",
       title: "Image generation that respects the font.",
       summary:
-        "Diffusion models mangle text. A custom pipeline keeps exact fidelity to the font, so a customer sees what the typeface will really look like in context.",
+        "Diffusion models mangle text. A custom pipeline keeps the font exact, so a customer sees how the typeface really looks in context.",
     },
     {
       id: "captions",
       name: "Dynamic Captions",
       status: "Provisional patent application",
-      title: "Fonts are the voice of text.",
+      title: "Captions whose type follows the speaker.",
       summary:
         "Captions that change font, add effects, and move the axes of variable fonts to match the emotion and the rhythm of the speaker. Built on multimodal language models.",
       demo: {
@@ -406,7 +406,7 @@ export const site = {
       id: "igor",
       org: "Igor",
       years: "2013–2015",
-      title: "Lights that tell you their names.",
+      title: "Lights that identify themselves to a webcam.",
       summary:
         "Commissioning a room of networked lights took 20 to 30 minutes of matching MAC addresses. I made each light flash its own number sequence; a webcam pointed at the ceiling read them all.",
       before: "20–30 min",
@@ -462,7 +462,7 @@ export const site = {
       name: "Atomiq",
       year: "2010",
       title: "Find the copy-paste in a large code base.",
-      summary: "A simple, effective way to find duplicate code, and a wheel that shows where the copies go.",
+      summary: "Finds duplicate code, with a wheel diagram that shows where the copies are.",
       media: { type: "image", src: "assets/shots/atomiq-wheel.webp", w: 1016, h: 1024, alt: "Atomiq's wheel: arcs of color link duplicated code across files." },
       media2: { type: "image", src: "assets/shots/atomiq-main.webp", w: 1280, h: 1024, alt: "Atomiq's main screen." },
     },
@@ -479,8 +479,8 @@ export const site = {
       id: "sizzle",
       name: "Sizzle Analytics",
       year: "c. 2013",
-      title: "Millions of rows, filtered in real time, with animation that means something.",
-      summary: "d3 and crossfilter, before it was common. Rebuilt in 2026: drop in a CSV, a model classifies the columns, and the dashboard builds itself.",
+      title: "Millions of rows, filtered in real time, with animated transitions.",
+      summary: "Built on d3 and crossfilter before either was common. Rebuilt in 2026: drop in a CSV, a model classifies the columns, and the dashboard is generated.",
       media: { type: "video", src: "assets/shots/sizzle-dashboard.mp4", poster: "assets/shots/sizzle-dashboard-poster.webp", w: 600, h: 360, alt: "A Sizzle dashboard filtering NFL penalty data." },
       media2: { type: "video", src: "assets/shots/sizzle-analyze.mp4", poster: "assets/shots/sizzle-analyze-poster.webp", w: 1080, h: 524, alt: "Sizzle bar charts updating as filters change." },
     },
@@ -505,10 +505,10 @@ export const site = {
 
   consulting: {
     name: "von Gillern Consulting",
-    pitch: "AI that has to work on Monday morning, not only in the demo.",
+    pitch: "AI that keeps working after the demo.",
     services: [
       { name: "AI systems", detail: "RAG, agents and MCP servers on OpenAI, Anthropic and Gemini models." },
-      { name: "Evaluation", detail: "Benchmarks, judges and cost tracking, so you know which model earns its price." },
+      { name: "Evaluation", detail: "Benchmarks, judges and cost tracking, so you know which model is worth its price." },
       { name: "Automation", detail: "n8n, Open WebUI and voice agents wired into the tools you already use." },
       { name: "Prototype to production", detail: "Node, React, .NET and Python on Azure and AWS, with tests." },
     ],

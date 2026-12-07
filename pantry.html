@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Disco Pantry — a pantry that shows kids where things go · Jon von Gillern</title>
-  <meta name="description" content="A kid says “Hey Jarvis, goldfish crackers.” 184 LEDs on the wire shelves light the right spot, and red ripples guide the kid to it. A case study: wake word, AI zone choice, 3D guide lights, and a camera that finds every LED.">
+  <meta name="description" content="A kid says “Hey Jarvis, goldfish crackers” and 184 LEDs on the pantry shelves light the spot where they go. Wake word, AI zone choice, 3D guide lights, and a camera that maps every LED.">
   <meta name="theme-color" content="#0B0C0E">
   <meta name="color-scheme" content="dark">
   <meta name="author" content="Jon von Gillern">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Jon von Gillern">
   <meta property="og:title" content="Disco Pantry: a pantry that shows kids where things go">
-  <meta property="og:description" content="Say the item. The shelf lights up. A case study in voice, LEDs and cheap AI.">
+  <meta property="og:description" content="A kid names an item and the shelf where it belongs lights up. Voice, LEDs and cheap AI.">
   <meta property="og:image" content="https://vongillern.github.io/assets/og-pantry.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -49,7 +49,7 @@
         <div class="sec-head"><span class="label sh">Case study</span><span class="label sh">Disco Pantry</span><span class="label">2026 · Home · Voice · LEDs · AI</span></div>
         <div class="pt-hero-copy">
           <h1 id="pt-title" class="pt-h1">A pantry that shows kids where things go.</h1>
-          <p class="pt-lede">A kid says <q>Hey Jarvis, goldfish crackers.</q> LEDs on the wire shelves light the right spot, and red ripples run along the shelves toward it. A tablet, 184 LEDs, about $70 of parts, and less than a dollar of AI each month. I built it for my kids in two weeks.</p>
+          <p class="pt-lede">One of my kids says <q>Hey Jarvis, goldfish crackers,</q> and LEDs light the spot on the shelf where the goldfish go, with red ripples running toward it. It's a wall tablet, 184 LEDs and about $70 of parts, and the AI costs under a dollar a month. I built it in two weeks.</p>
         </div>
 
         <figure class="pt-stage" id="demo">
@@ -85,7 +85,7 @@
               <button type="button" data-say="let's party" class="disco">🪩 Disco</button>
             </div>
           </form>
-          <figcaption class="label pt-cap">The guide-light math on this page is a copy of the tablet code. The tablet asks an AI model for the zone; this page uses a short word list.</figcaption>
+          <figcaption class="label pt-cap">The guide-light math here is copied from the tablet code. The tablet asks an AI model for the zone; this demo uses a short word list.</figcaption>
         </figure>
 
         <div class="dr-met pt-met">
@@ -105,20 +105,20 @@
         <div class="sec-head"><span class="label sh">01</span><span class="label sh">The problem</span><span class="label">3 walls · 5 shelves · 30 zones</span></div>
         <div class="pt-split">
           <div class="pt-text">
-            <h2 id="h-problem" class="pt-h2">Everything has a place. Nobody knows where it is.</h2>
-            <p>Our pantry is a U of wire shelves: three walls, five shelves on each wall, and about thirty places where things live. Cereal goes on the back wall, shelf 4, at the left end. Goldfish go two shelves lower. The tomato soup goes in a can rack on the floor.</p>
-            <p>When the kids help put the groceries away, things land wherever there is a gap. Labels do not help a kid with an armful of boxes. A kid must be able to ask the pantry, and the pantry must point.</p>
-            <p>So the goals were simple:</p>
+            <h2 id="h-problem" class="pt-h2">The kids didn't know where anything went.</h2>
+            <p>Our pantry is a U of wire shelving, three walls with five shelves each, and about thirty spots where things belong. Cereal goes at the left end of shelf 4 on the back wall, goldfish two shelves lower, and tomato soup in a can rack on the floor.</p>
+            <p>When the kids help put groceries away, things go wherever there's a gap. Labels don't help a kid holding an armful of boxes. I wanted them to be able to ask the pantry and have it point.</p>
+            <p>The goals:</p>
             <ul class="pt-list">
-              <li>Ask with your voice, with no tap and no reading.</li>
-              <li>See the answer on the shelf itself, not on a screen.</li>
-              <li>Always give an answer. Learn from each mistake.</li>
+              <li>Ask by voice, with no tapping or reading.</li>
+              <li>Show the answer on the shelf itself.</li>
+              <li>Always answer, and learn from corrections.</li>
               <li>Cost almost nothing to run.</li>
             </ul>
           </div>
           <figure class="pt-photo">
             <img src="assets/shots/pantry-doorway.webp" srcset="assets/shots/pantry-doorway-800.webp 800w, assets/shots/pantry-doorway-1200.webp 1200w, assets/shots/pantry-doorway.webp 1600w" sizes="(max-width: 899px) 100vw, 50vw" width="1600" height="1200" alt="The pantry from the door: wire shelves on the left, back and right walls, full of boxes, jars and cans." loading="lazy" decoding="async">
-            <figcaption class="label">The pantry on 2026-11-13, the day the project started. The first zone list came from this photo.</figcaption>
+            <figcaption class="label">The pantry on 2026-11-13, the day I started. The first zone list came from this photo.</figcaption>
           </figure>
         </div>
       </div>
@@ -130,7 +130,7 @@
         <div class="sec-head"><span class="label sh">02</span><span class="label sh">The loop</span><span class="label">Say · hear · choose · light · learn</span></div>
         <div class="pt-intro">
           <h2 id="h-loop" class="pt-h2">Five steps from a word to a lit shelf.</h2>
-          <p>A wall tablet runs the whole loop in the browser. Each step uses the cheapest thing that works, and the expensive steps happen once per item, not once per question.</p>
+          <p>The whole loop runs in a browser on a wall tablet. Each step uses the cheapest thing that works, and the paid model call only happens the first time someone asks for an item.</p>
         </div>
         <figure class="pt-footage" id="footage">
           <div class="pt-stage-bar"><span class="label">The real pantry · one take</span><span class="label num">0:12 · sound on</span></div>
@@ -140,70 +140,70 @@
               <track kind="captions" src="assets/shots/pantry-footage.vtt" srclang="en" label="English">
             </video>
             <ol class="pt-footage-marks">
-              <li><button type="button" data-t="0.8"><b class="num">0:01</b><span>I say <q>Hey Jarvis.</q> The tablet hears its name.</span></button></li>
+              <li><button type="button" data-t="0.8"><b class="num">0:01</b><span>I say <q>Hey Jarvis.</q></span></button></li>
               <li><button type="button" data-t="2.9"><b class="num">0:03</b><span>The tablet says <q>I am listening.</q></span></button></li>
               <li><button type="button" data-t="3.8"><b class="num">0:04</b><span>I say <q>Goldfish.</q></span></button></li>
-              <li><button type="button" data-t="7.0"><b class="num">0:07</b><span>The answer: <q>Back wall, 2nd shelf up, left side.</q> Green LEDs light that spot. Red ripples run toward it.</span></button></li>
+              <li><button type="button" data-t="7.0"><b class="num">0:07</b><span>It answers <q>Back wall, 2nd shelf up, left side.</q> Green LEDs light the spot and red ripples run toward it.</span></button></li>
               <li><button type="button" data-t="9.4"><b class="num">0:09</b><span>I go to the green lights, move the cashews, and the goldfish crackers are there.</span></button></li>
             </ol>
           </div>
-          <figcaption class="label" id="footage-cap">A phone video of the real shelves and the wall tablet. About 3&nbsp;s from the word to the lit shelf.</figcaption>
+          <figcaption class="label" id="footage-cap">Phone video of the real shelves and tablet. About 3&nbsp;s from the word to the lit shelf.</figcaption>
         </figure>
 
         <ol class="pt-loop">
           <li>
             <span class="label n">01 · Wake</span>
             <h3>“Hey Jarvis”</h3>
-            <p>The tablet hears the wake word itself, with three small neural networks in the browser. No audio leaves the tablet before the wake word.</p>
+            <p>Three small neural networks in the browser listen for the wake word. No audio leaves the tablet until they hear it.</p>
             <p class="pt-cost label"><b>$0</b> · on the tablet</p>
           </li>
           <li>
             <span class="label n">02 · Hear</span>
             <h3>The words</h3>
-            <p>After a beep, the tablet records the phrase. An audio model on OpenRouter writes the words down. This call is short: it does not get the zone list.</p>
+            <p>After a beep, the tablet records the phrase and an audio model on OpenRouter transcribes it. The call is small because it doesn't include the zone list.</p>
             <p class="pt-cost label"><b>&lt; $0.001</b> · Gemini Flash Lite</p>
           </li>
           <li>
             <span class="label n">03 · Choose</span>
             <h3>The zone</h3>
-            <p>Learned words give their zone at once. New words go to a model with the list of 30 zones. The list has no “unknown” option. With no internet, a word match chooses.</p>
+            <p>Learned words map straight to a zone. New words go to a model along with the 30 zones, and there is no “unknown” option. Offline, a word match picks.</p>
             <p class="pt-cost label"><b>$0</b> if learned · a model if new</p>
           </li>
           <li>
             <span class="label n">04 · Light</span>
             <h3>The shelf</h3>
-            <p>The tablet calculates the color of all 184 LEDs and streams full frames to the WLED controller, about 20 each second. The 3D view on the tablet shows the same frames.</p>
+            <p>The tablet computes the color of all 184 LEDs and streams full frames to the WLED controller about 20 times a second. The 3D view on screen shows the same frames.</p>
             <p class="pt-cost label"><b>10 s</b> · then the lights fold away</p>
           </li>
           <li>
             <span class="label n">05 · Learn</span>
             <h3>The memory</h3>
-            <p>The tablet remembers each answer with the words that the kid said. If the spot is wrong, the kid taps <b>Wrong spot?</b> and chooses. That choice wins from then on.</p>
+            <p>The tablet saves each answer under the words the kid used. If the spot is wrong, the kid taps <b>Wrong spot?</b> and picks the right one, and that sticks.</p>
             <p class="pt-cost label"><b>Next time</b> · no AI call</p>
           </li>
         </ol>
 
         <div class="pt-callout">
           <p class="label">Design rule</p>
-          <p class="pt-callout-t">It never says “I do not know.”</p>
-          <p>A shrug teaches nothing, and the kid walks away. A near guess still gets the item to the right wall, and a tap on <b>Wrong spot?</b> fixes that item forever. So the model must always choose a zone, and the fallback must always choose one too. “goldfish”, “Goldfish” and “goldfish cracker” all become the same learned item.</p>
+          <p class="pt-callout-t">It never says “I don't know.”</p>
+          <p>If the tablet gives up, the kid walks away and the box goes in the nearest gap. A near guess still gets it to the right wall, and one tap on <b>Wrong spot?</b> fixes that item for good. So the model and the offline fallback both must pick a zone. “goldfish”, “Goldfish” and “goldfish cracker” count as the same learned item.</p>
         </div>
 
         <div class="pt-two">
           <div>
             <p class="label">The other way in · the camera</p>
             <ol class="pt-steps">
-              <li>A kid taps <b>Camera</b>. The tablet looks for a barcode with zxing-wasm.</li>
-              <li>A known barcode shows its place at once. It costs nothing.</li>
-              <li>A new barcode gets its product name from Open Food Facts, which is free.</li>
-              <li>A vision model gets the photo and the name, and chooses one zone. Claude Haiku costs about <b>$0.0003</b> per scan.</li>
-              <li>The tablet remembers the barcode. The next scan needs no AI.</li>
+              <li>A kid taps <b>Camera</b> and the tablet scans for a barcode with zxing-wasm.</li>
+              <li>A known barcode shows its spot immediately, for free.</li>
+              <li>For a new barcode, the product name comes from Open Food Facts (also free).</li>
+              <li>A vision model gets the photo and the name and picks a zone. Claude Haiku costs about <b>$0.0003</b> a scan.</li>
+              <li>The barcode is saved, so the next scan skips the AI.</li>
             </ol>
           </div>
           <div>
             <p class="label">A second opinion · Jev</p>
-            <p>A parent can switch the zone chooser to Jev, a “System One” model from TypeSafe. Jev does not write text. It gets the state and a typed question, and gives back a calibrated probability for each zone. With barcode data, Jev alone chooses for about <b>$0.00003</b>. Jev cannot see photos, so with a photo only, the scan model names the item first and Jev chooses the zone.</p>
-            <p class="pt-note label">On both paths, a model that is not sure makes the tablet ask the kid to say the name of the item.</p>
+            <p>A parent can switch the zone chooser to Jev, a “System One” model from TypeSafe. Given the state and a typed question, Jev returns a calibrated probability for each zone. With barcode data, Jev picks on its own for about <b>$0.00003</b>. It can't see images, so for a photo-only scan the vision model names the item first and Jev picks the zone.</p>
+            <p class="pt-note label">On either path, if the model isn't confident, the tablet asks the kid to say the item's name.</p>
           </div>
         </div>
       </div>
@@ -214,8 +214,8 @@
         <div class="rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="sec-head"><span class="label sh">03</span><span class="label sh">The wake word</span><span class="label">openWakeWord · onnxruntime-web</span></div>
         <div class="pt-intro">
-          <h2 id="h-wake" class="pt-h2">The tablet listens all day. It sends nothing until it hears its name.</h2>
-          <p>A microphone that is always on must be private and free. So the wake word runs on the tablet, in the browser, with the openWakeWord models. The tablet is on its charger, so power is not a problem.</p>
+          <h2 id="h-wake" class="pt-h2">Wake-word detection runs on the tablet, all day.</h2>
+          <p>An always-on microphone has to be private and free, so the openWakeWord models run in the tablet's browser. The tablet lives on its charger, so power isn't an issue.</p>
         </div>
         <div class="pt-chain" role="list" aria-label="The wake word pipeline, for each 80 ms of audio">
           <div role="listitem"><span class="label">Audio</span><b class="num">80 ms</b><span>1,280 samples at 16 kHz</span></div>
@@ -223,11 +223,11 @@
           <div role="listitem"><span class="label">Model 2 · embedding</span><b class="num">96</b><span>values from the last 76 mel frames</span></div>
           <div role="listitem"><span class="label">Model 3 · “hey jarvis”</span><b class="num">0 – 1</b><span>a score from the last 16 embeddings</span></div>
         </div>
-        <p class="pt-chain-note label">All three models run each 80 ms. On a PC, one step takes about 4 ms.</p>
+        <p class="pt-chain-note label">All three models run every 80 ms. One pass takes about 4 ms on a PC.</p>
         <div class="pt-three">
-          <div><p class="label">What the tests showed</p><p>The model is trained on “hey jarvis”, but “Jarvis” alone also wakes it. With a short stop after the name (“Jarvis, goldfish”), text-to-speech tests score 0.78 to 0.999. Without the stop, 0.12 to 0.88. Other speech stays below 0.21.</p></div>
-          <div><p class="label">Party or snack?</p><p>“Hey Jarvis, disco” or “Hey Jarvis, let’s party” starts the dance party. A party word with other words is an item: “party mix” is a snack, and it goes to the chips.</p></div>
-          <div><p class="label">It keeps working</p><p>A watchdog opens the microphone again if the audio stops. If the browser blocks audio until a touch (after a reload), the home screen says “Touch the screen to turn on Hey Jarvis”. On a PC, the wake word is off by default.</p></div>
+          <div><p class="label">What the tests showed</p><p>The model was trained on “hey jarvis”, but “Jarvis” alone also wakes it. In text-to-speech tests, a short pause after the name (“Jarvis, goldfish”) scores 0.78 to 0.999, and no pause scores 0.12 to 0.88. Other speech stays below 0.21.</p></div>
+          <div><p class="label">Party or snack?</p><p>“Hey Jarvis, disco” or “Hey Jarvis, let’s party” starts the dance party. A party word inside a longer phrase counts as an item, so “party mix” goes to the chips.</p></div>
+          <div><p class="label">Recovery</p><p>A watchdog reopens the microphone if the audio stops. After a reload, if the browser blocks audio until someone touches the screen, the home screen says “Touch the screen to turn on Hey Jarvis”. The wake word is off by default on a PC.</p></div>
         </div>
       </div>
     </section>
@@ -237,32 +237,32 @@
         <div class="rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="sec-head"><span class="label sh">04</span><span class="label sh">The guide lights</span><span class="label">Projection mapping on a wire shelf</span></div>
         <div class="pt-intro">
-          <h2 id="h-lights" class="pt-h2">One lit spot is easy to miss. So every other LED points at it.</h2>
-          <p>A kid in the doorway sees three walls at once. A small green spot on the far side of the back wall is easy to miss. So the tablet uses all the other LEDs as arrows: they turn red, and ripples move in to the zone from every side, around corners and up and down the jumps between shelves.</p>
+          <h2 id="h-lights" class="pt-h2">Every other LED points at the zone.</h2>
+          <p>From the doorway a kid sees three walls at once, and a small green spot on the back wall is easy to miss. So the rest of the LEDs turn red and send ripples toward the zone from every side, around corners and across the jumps between shelves.</p>
         </div>
         <div class="pt-split pt-split--wide">
           <div class="pt-text">
-            <p>The tablet knows the 3D position of each LED, from the shelf lengths and the route of the string. For each LED it calculates the distance in meters to the nearest LED of the zone. The color of each LED then comes from that distance and the time:</p>
+            <p>The tablet knows each LED's 3D position from the shelf lengths and the route of the string. For each LED it computes the distance in meters to the nearest LED in the zone, and the brightness is a function of that distance and time:</p>
             <pre class="pt-code" aria-label="The brightness formula"><code>glow  = 0.22 + 0.78 · e<sup>−d / 0.5 m</sup>
 wave  = ½ + ½ · cos 2π (d / 0.8 m + t / 1.2 s)
 level = 0.6 · glow · (0.25 + 0.75 · wave²)</code></pre>
             <ul class="pt-list">
-              <li><b>The glow</b> makes LEDs near the zone brighter, so the eye finds the area first.</li>
-              <li><b>The wave</b> moves inward at about 0.67 m/s. The square makes each ripple a narrow, bright band, so the eye sees the motion.</li>
-              <li><b>At the start</b>, the light spreads out from the zone at 5 m/s. After 10 seconds, the red folds into the zone, and then the zone fades.</li>
-              <li><b>The zone</b> pulses green when a ripple arrives. A floor zone breathes pink on shelf 1 (“look below the light”). A shelf 5 zone breathes orange on shelf 4 (“look above the light”).</li>
+              <li><b>Glow</b> brightens the LEDs near the zone so the eye finds the area first.</li>
+              <li><b>Wave</b> moves inward at about 0.67 m/s. Squaring it turns each ripple into a narrow bright band that reads as motion.</li>
+              <li><b>At the start</b>, the light spreads out from the zone at 5 m/s. After 10 seconds the red folds back into the zone and the zone fades.</li>
+              <li><b>The zone</b> pulses green as each ripple arrives. The floor and shelf 5 have no LEDs, so a floor zone breathes pink on shelf 1 (look below) and a shelf 5 zone breathes orange on shelf 4 (look above).</li>
             </ul>
           </div>
           <figure class="pt-wavebox">
             <div class="pt-stage-bar"><span class="label">Brightness against distance · live</span><span class="label num pt-wave-t">t = 0.0 s</span></div>
             <canvas class="pt-wave" aria-label="A graph of LED brightness against the distance to the zone. Bright bands move toward zero distance."></canvas>
-            <figcaption class="label">0 m is the zone. Each band is a ripple that moves to the left: in to the zone.</figcaption>
+            <figcaption class="label">0 m is the zone. Each band is a ripple moving left, toward the zone.</figcaption>
           </figure>
         </div>
         <div class="pt-three">
-          <div><p class="label">Frames, not effects</p><p>WLED has many built-in effects, but none of them know where a shelf is. So the tablet sends a full frame of 184 colors (the JSON “i” list) as fast as WLED takes it, about 12 to 20 times each second.</p></div>
-          <div><p class="label">Its own clock</p><p>If WLED is slow, the show clock waits. Between two frames, the clock moves a small step at most. A slow frame rate makes the ripples slower, but a ripple never jumps or seems to move back.</p></div>
-          <div><p class="label">Gamma on the tablet</p><p>The math works in perceptual values, like a screen. The tablet applies gamma 2.2 itself, with the WLED gamma off. A ripple is about 60 of 255 next to the zone, 19 at 0.5&nbsp;m, and 3 at 2&nbsp;m.</p></div>
+          <div><p class="label">Full frames</p><p>WLED's built-in effects don't know where the shelves are. The tablet sends a full frame of 184 colors (the JSON “i” list) as fast as WLED accepts it, 12 to 20 times a second.</p></div>
+          <div><p class="label">Capped clock</p><p>The animation clock advances at most a small step per frame. If WLED runs slow, the ripples slow down with it, and they never jump or appear to run backward.</p></div>
+          <div><p class="label">Gamma on the tablet</p><p>The math works in perceptual values, like a screen, so the tablet applies gamma 2.2 itself with WLED's gamma off. A ripple peaks at about 60/255 next to the zone, 19 at 0.5&nbsp;m and 3 at 2&nbsp;m.</p></div>
         </div>
       </div>
     </section>
@@ -272,8 +272,8 @@ level = 0.6 · glow · (0.25 + 0.75 · wave²)</code></pre>
         <div class="rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="sec-head"><span class="label sh">05</span><span class="label sh">The LED finder</span><span class="label">Structured light · 14 photos</span></div>
         <div class="pt-intro">
-          <h2 id="h-finder" class="pt-h2">200 LEDs, one camera, and each LED blinks its own number.</h2>
-          <p>The light math needs the position of every LED. The default map comes from the measured shelf lengths and the route of the string, so it needs no setup. If a string sags or skips, a camera finds the true positions.</p>
+          <h2 id="h-finder" class="pt-h2">Each LED blinks its own number to a camera.</h2>
+          <p>The light math needs every LED's position. The default map is computed from the shelf lengths and the route of the string, with no setup. If the string sags or skips a spot, a camera finds the real positions.</p>
         </div>
         <div class="pt-split pt-split--wide">
           <figure class="pt-finder" aria-label="An animation of the LED finder. Each LED blinks the bits of its number, step by step.">
@@ -283,17 +283,17 @@ level = 0.6 · glow · (0.25 + 0.75 · wave²)</code></pre>
             <figcaption class="label">LED 56 blinks 56 + 1 = 57: bits 1, 0, 0, 1, 1, 1, 0, 0, bit 0 first.</figcaption>
           </figure>
           <div class="pt-text">
-            <p>The tablet plays 14 steps, one second each, and the camera takes one photo for each step:</p>
+            <p>The tablet runs 14 one-second steps, and the camera takes a photo of each:</p>
             <ol class="pt-steps">
               <li><b>Lead</b>: all off, time to start the camera.</li>
-              <li><b>Start</b>: all on. The “on” level of each LED.</li>
-              <li><b>Dark</b>: all off. The “off” level of each LED.</li>
-              <li><b>Bit 0 to bit 7</b>: LED <i>i</i> is on if that bit of <i>i</i> + 1 is 1. Eight bits count to 255, so 200 LEDs fit.</li>
-              <li><b>Parity</b>: on for an odd number of 1 bits. It finds most read errors.</li>
+              <li><b>Start</b>: all on, to record each LED's on level.</li>
+              <li><b>Dark</b>: all off, to record the off level.</li>
+              <li><b>Bit 0 to bit 7</b>: LED <i>i</i> is on if that bit of <i>i</i> + 1 is 1. Eight bits count to 255, enough for 200 LEDs.</li>
+              <li><b>Parity</b>: on for an odd number of 1 bits. Catches most misreads.</li>
               <li><b>End</b> and <b>tail</b>: all on, then all off.</li>
             </ol>
-            <p>The decoder finds each point that changes between the photos, reads its bits, and checks the parity. Then it splits the points into rows where the string turns. A parent clicks one dot of each row to give it a shelf.</p>
-            <p class="pt-note label">LED <i>i</i> blinks <i>i</i> + 1, so no LED is dark in every bit step. The LEDs blink green: one color channel, so the current limiter does not dim them.</p>
+            <p>The decoder finds every point that changes between photos, reads its bits and checks parity, then splits the points into rows wherever the string turns. A parent clicks one dot per row to assign it a shelf.</p>
+            <p class="pt-note label">LED <i>i</i> blinks <i>i</i> + 1 so that no LED is dark in every bit step. The LEDs blink green only, one color channel, so the current limiter doesn't dim them.</p>
           </div>
         </div>
       </div>
@@ -304,14 +304,14 @@ level = 0.6 · glow · (0.25 + 0.75 · wave²)</code></pre>
         <div class="rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="sec-head"><span class="label sh">06</span><span class="label sh">The build</span><span class="label">WS2812B · ESP32 · WLED · a printed clip</span></div>
         <div class="pt-intro">
-          <h2 id="h-build" class="pt-h2">One string, one snake, two power feeds.</h2>
-          <p>The first plan was a dense LED strip at 30 LEDs per meter. But a kid only needs the general area, so a pebble string with one LED every 10&nbsp;cm is enough. It is cheaper, it is easy to zip-tie to a wire shelf, and it bends around the corners.</p>
+          <h2 id="h-build" class="pt-h2">One LED string snakes along all three walls.</h2>
+          <p>The first plan was a dense strip at 30 LEDs per meter. A kid only needs the general area, though, so a pebble string with an LED every 10&nbsp;cm is enough. It's cheaper, zip-ties easily to wire shelving, and bends around corners.</p>
         </div>
 
         <figure class="pt-route">
           <div class="pt-stage-bar"><span class="label">The route · the three walls unfolded</span><span class="label">4 shelves × 43 LEDs + 3 jumps × 4 = 184</span></div>
           <div class="pt-route-svg"></div>
-          <figcaption class="label">The string goes along all three walls on one shelf, then up at the door end to the next shelf. A zig-zag on each wall needs 9 jumps and about 208 LEDs: too many for the two 100-LED strings.</figcaption>
+          <figcaption class="label">The string runs along all three walls on one shelf, then climbs to the next shelf at the door end. A zig-zag on each wall would need 9 jumps and about 208 LEDs, more than two 100-LED strings have.</figcaption>
         </figure>
 
         <div class="pt-split">
@@ -329,14 +329,14 @@ level = 0.6 · glow · (0.25 + 0.75 · wave²)</code></pre>
               <tfoot><tr><td>Total</td><td class="num">$66 – 82</td></tr></tfoot>
             </table>
             <ul class="pt-list">
-              <li><b>Two power feeds.</b> One at the controller and one at the junction of the two strings, near LED 100. Each LED is then at most about 10&nbsp;m from a feed. One lit zone takes less than 1&nbsp;A.</li>
-              <li><b>Red shows as green.</b> The pebble strings use the RGB color order; WLED expects GRB. The blue test light looks correct with both settings, so the test that matters uses red.</li>
-              <li><b>Metal shelves.</b> Tape goes over each unused plug, and no bare copper may touch a shelf.</li>
+              <li><b>Two power feeds</b>, one at the controller and one where the two strings join near LED 100, keep every LED within about 10&nbsp;m of a feed. A lit zone draws under 1&nbsp;A.</li>
+              <li><b>Red shows as green.</b> The pebble strings use RGB order and WLED expects GRB. Blue looks right either way, so test with red.</li>
+              <li><b>Metal shelves.</b> Tape over every unused plug, and keep bare copper off the shelves.</li>
             </ul>
           </div>
           <figure class="pt-photo">
             <img src="assets/shots/pantry-back-right.webp" srcset="assets/shots/pantry-back-right-800.webp 800w, assets/shots/pantry-back-right-1200.webp 1200w, assets/shots/pantry-back-right.webp 1600w" sizes="(max-width: 899px) 100vw, 50vw" width="1600" height="1200" alt="The back and right walls of the pantry, full of boxes, jars and cans, before the LEDs went in." loading="lazy" decoding="async">
-            <figcaption class="label">The back and right walls, before the LEDs. The string goes on the front lip of shelves 1 to 4: with a zip tie every 20 to 30 cm, or with the printed clip below.</figcaption>
+            <figcaption class="label">The back and right walls, before the LEDs. The string runs along the front lip of shelves 1 to 4, held by a zip tie every 20 to 30 cm or by the printed clip below.</figcaption>
           </figure>
         </div>
         <div class="pt-clip" id="clip">
@@ -344,13 +344,13 @@ level = 0.6 · glow · (0.25 + 0.75 · wave²)</code></pre>
             <div class="pt-text">
               <p class="label pt-sub">The mount · a printed clip</p>
               <h3 class="pt-h3">A clip that snaps onto two wire bars.</h3>
-              <p>The front of each wire shelf is two round bars, one above the other. Zip ties hold the string. For a neater mount, I designed a clip to print:</p>
+              <p>The front of each wire shelf is two round bars, one above the other. Zip ties work, but I designed a printed clip for a neater mount:</p>
               <ul class="pt-list">
                 <li><b>The top hook</b> sits on the top bar and carries the load.</li>
-                <li><b>The catch</b> snaps under the bottom bar, so the clip cannot lift off or swing out. Its tip gets thinner, down to 1.6&nbsp;mm, so it flexes about 0.5&nbsp;mm as the bar goes in.</li>
-                <li><b>The light hook</b> is a small U on the front. The LED string drops into it.</li>
+                <li><b>The catch</b> snaps under the bottom bar so the clip can't lift off or swing out. It tapers to 1.6&nbsp;mm at the tip and flexes about 0.5&nbsp;mm as the bar goes in.</li>
+                <li><b>The light hook</b> is a small U on the front that the LED string drops into.</li>
               </ul>
-              <p>The design is code. The profile is a chain of arcs. three.js extrudes it 10&nbsp;mm and exports the STL. Each dimension is a slider: the bar size, the gap, the clearance, the wall, the wrap of each hook, and the light hook. The design page warns when the snap is more than 1&nbsp;mm, because the catch can then break.</p>
+              <p>The profile is a chain of arcs in code; three.js extrudes it 10&nbsp;mm and exports the STL. Every dimension is a slider: bar size, gap, clearance, wall thickness, hook wrap and the light hook. The page warns when the snap is over 1&nbsp;mm, since the catch can break.</p>
               <p>The part prints flat on its side, with no supports. PETG gives the best spring.</p>
             </div>
             <figure class="pt-clipbox">
@@ -366,17 +366,17 @@ level = 0.6 · glow · (0.25 + 0.75 · wave²)</code></pre>
                 <div><span class="v num" data-m="D">32.1 mm</span><span class="label">bar centers apart</span></div>
               </div>
               <p class="pt-clip-warn label" hidden>More than 1 mm of snap: the catch can break.</p>
-              <figcaption class="label">Change the shelf. The drawing uses the same profile code as the STL. The defaults fit our shelves: 6.1&nbsp;mm bars, 26&nbsp;mm apart.</figcaption>
+              <figcaption class="label">Drag to fit a different shelf. The drawing uses the same profile code as the STL. The defaults fit our shelves: 6.1&nbsp;mm bars, 26&nbsp;mm apart.</figcaption>
             </figure>
           </div>
           <div class="pt-clip-renders">
             <figure>
               <img src="assets/shots/pantry-clip-iso.webp" srcset="assets/shots/pantry-clip-iso-800.webp 800w, assets/shots/pantry-clip-iso.webp 1300w" sizes="(max-width: 899px) 100vw, 50vw" width="1300" height="975" alt="A 3D render of the clip on the two shelf bars. The top hook sits over the top bar, the catch is under the bottom bar, and the LED string lies in the light hook." loading="lazy" decoding="async">
-              <figcaption class="label">The clip on the two bars, with the LED string in the light hook. A render of the STL model.</figcaption>
+              <figcaption class="label">A render of the STL: the clip on both bars, with the LED string in the light hook.</figcaption>
             </figure>
             <figure>
               <img src="assets/shots/pantry-clip-part.webp" srcset="assets/shots/pantry-clip-part-800.webp 800w, assets/shots/pantry-clip-part.webp 1000w" sizes="(max-width: 899px) 100vw, 50vw" width="1000" height="750" alt="A 3D render of the clip alone: the top hook, the spine, the small light hook and the bottom catch." loading="lazy" decoding="async">
-              <figcaption class="label">The part alone. It prints on its side, on the profile face, 10&nbsp;mm high.</figcaption>
+              <figcaption class="label">The part alone. It prints on its profile face, 10&nbsp;mm tall.</figcaption>
             </figure>
           </div>
         </div>
@@ -389,16 +389,16 @@ level = 0.6 · glow · (0.25 + 0.75 · wave²)</code></pre>
         <div class="sec-head"><span class="label sh">07</span><span class="label sh">Disco</span><span class="label">124 BPM · 30 s · no strobe</span></div>
         <div class="pt-split pt-split--wide">
           <div class="pt-text">
-            <h2 id="h-disco" class="pt-h2">And then there is the disco button.</h2>
-            <p>A pantry full of LEDs, a tablet with a speaker, and kids. The <b>🪩 Disco</b> button, “Hey Jarvis, disco” or “Hey Jarvis, party” starts a 30-second dance party.</p>
+            <h2 id="h-disco" class="pt-h2">The disco button.</h2>
+            <p>The pantry already had 184 LEDs and a speaker, so I added a dance party. The <b>🪩 Disco</b> button, “Hey Jarvis, disco” or “Hey Jarvis, party” starts 30 seconds of it.</p>
             <ul class="pt-list">
-              <li><b>The music</b> comes from the Web Audio API on the tablet, at 124 BPM. No music file.</li>
-              <li><b>The light effect</b> changes each 2 bars, on the first beat of the bar.</li>
-              <li><b>One effect</b> reacts to sound through the microphone in the controller.</li>
-              <li><b>No strobe effects.</b> It is a party for kids.</li>
+              <li><b>The music</b> is synthesized with Web Audio on the tablet at 124 BPM. There's no audio file.</li>
+              <li><b>The light effect</b> changes every 2 bars, on the downbeat.</li>
+              <li><b>One effect</b> reacts to sound through the controller's microphone.</li>
+              <li><b>No strobes.</b> It's for kids.</li>
             </ul>
             <button type="button" class="btn-play pt-party"><span class="tri" aria-hidden="true"></span>Start the party here</button>
-            <p class="pt-note label">This model draws its own copies of four WLED effects, with no sound.</p>
+            <p class="pt-note label">This model draws copies of four WLED effects, without sound.</p>
           </div>
           <figure class="pt-stage pt-stage--disco">
             <div class="pt-stage-bar"><span class="label">Live model · disco</span><span class="chip"><i></i><span class="pt-look">Ready</span></span></div>
@@ -411,15 +411,15 @@ level = 0.6 · glow · (0.25 + 0.75 · wave²)</code></pre>
     <section class="pt-sec" id="details" aria-labelledby="h-details">
       <div class="container">
         <div class="rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="sec-head"><span class="label sh">08</span><span class="label sh">Around the edges</span><span class="label">The parts that make it a product</span></div>
-        <h2 id="h-details" class="pt-h2 pt-h2--solo">The small things that keep it on the wall.</h2>
+        <div class="sec-head"><span class="label sh">08</span><span class="label sh">Around the edges</span><span class="label">Updates · keys · setup · tests</span></div>
+        <h2 id="h-details" class="pt-h2 pt-h2--solo">The rest of the app.</h2>
         <div class="pt-grid">
-          <div><p class="label">It updates itself</p><p>Each 5 minutes the tablet reads <code>version.json</code>. A new version loads only when nobody uses the tablet: the home screen shows, no lights are on, and nobody touched it or said the wake word for 1 minute.</p></div>
-          <div><p class="label">No secrets in the app</p><p>The app is a static page on GitHub Pages. Each tablet keeps its own OpenRouter key in its browser storage. A QR setup code copies the keys from a computer to the tablet.</p></div>
-          <div><p class="label">Zones from a photo</p><p>A parent takes one photo of a wall. Claude Sonnet makes the zones of that wall, for about $0.01 to $0.05. A zone editor then splits, merges and resizes them with the mouse, and lights each zone as you point at it.</p></div>
-          <div><p class="label">A home screen</p><p>When nobody asks the pantry anything, the tablet is a family wall display: the clock, the weather, and a 7-day calendar. A small Google Apps Script sends only the title, the time and the color of each event.</p></div>
-          <div><p class="label">A parent menu</p><p>A PIN keeps the kids out of the settings. A parent can check the learned items, change the light colors and the light time, test each zone, and back up the setup to another device.</p></div>
-          <div><p class="label">Tests</p><p>Vitest covers the zone math, the LED map, the light shows, the LED finder decoder, the learned items, the update rule and the wake word. The wake word test plays text-to-speech recordings through the real models.</p></div>
+          <div><p class="label">Self-update</p><p>Every 5 minutes the tablet checks <code>version.json</code>. A new version loads only when the tablet is idle: home screen up, lights off, and no touch or wake word for a minute.</p></div>
+          <div><p class="label">No secrets in the app</p><p>The app is a static page on GitHub Pages. Each tablet keeps its own OpenRouter key in browser storage, copied from a computer with a QR setup code.</p></div>
+          <div><p class="label">Zones from a photo</p><p>A parent photographs a wall and Claude Sonnet drafts its zones for $0.01 to $0.05. In the zone editor you split, merge and resize them with the mouse, and each zone lights up as you point at it.</p></div>
+          <div><p class="label">Home screen</p><p>Between questions, the tablet is a family wall display with a clock, the weather and a 7-day calendar. A small Google Apps Script sends only each event's title, time and color.</p></div>
+          <div><p class="label">Parent menu</p><p>Behind a PIN, a parent can review learned items, change the light colors and duration, test each zone, and back up the setup to another device.</p></div>
+          <div><p class="label">Tests</p><p>Vitest covers the zone math, LED map, light shows, LED finder decoder, learned items, update rule and wake word. The wake-word test runs text-to-speech recordings through the real models.</p></div>
         </div>
       </div>
     </section>
@@ -430,11 +430,11 @@ level = 0.6 · glow · (0.25 + 0.75 · wave²)</code></pre>
         <div class="sec-head"><span class="label sh">09</span><span class="label sh">Build log</span><span class="label">13 days · 14 commits</span></div>
         <h2 id="h-log" class="pt-h2 pt-h2--solo">Two weeks, start to “Hey Jarvis”.</h2>
         <ol class="pt-time">
-          <li><span class="label num">Nov 13</span><p>Two photos of the pantry, and a first list of 30 zones from them.</p></li>
-          <li><span class="label num">Nov 14</span><p>The scan app: barcode, photo, an AI zone choice, Jev, and the first WLED lights. The pebble-string plan.</p></li>
-          <li><span class="label num">Nov 15</span><p>The LED finder, the mouse zone editor, and the colors for the floor and the top shelf.</p></li>
+          <li><span class="label num">Nov 13</span><p>Two photos of the pantry and a first list of 30 zones.</p></li>
+          <li><span class="label num">Nov 14</span><p>The scan app (barcode, photo, AI zone choice, Jev) and the first WLED lights. Chose the pebble string.</p></li>
+          <li><span class="label num">Nov 15</span><p>The LED finder, the zone editor, and the floor and top-shelf colors.</p></li>
           <li><span class="label num">Nov 21</span><p>The home screen: clock, weather, calendar, and the pantry panel.</p></li>
-          <li><span class="label num">Nov 26</span><p>The setup code, voice input, the disco, the measured LED map, the guide lights, the 3D distance, learned spoken items, updates on the wall, “Hey Jarvis” all day, and the printed clip for the string.</p></li>
+          <li><span class="label num">Nov 26</span><p>QR setup, voice input, disco, the measured LED map, guide lights with 3D distance, learned spoken items, self-update, all-day “Hey Jarvis”, and the printed clip.</p></li>
         </ol>
         <div class="dr-stack pt-stack">
           <span>Preact</span><span>TypeScript</span><span>Vite</span><span>onnxruntime-web</span><span>openWakeWord</span><span>zxing-wasm</span><span>Web Audio</span><span>WLED</span><span>ESP32</span><span>WS2812B</span><span>OpenRouter</span><span>Claude Haiku</span><span>Claude Sonnet</span><span>Gemini Flash Lite</span><span>Jev</span><span>Open Food Facts</span><span>Google Apps Script</span><span>Vitest</span><span>three.js</span><span>STL</span><span>PETG</span><span>GitHub Pages</span>
@@ -452,6 +452,6 @@ level = 0.6 · glow · (0.25 + 0.75 · wave²)</code></pre>
     </div>
   </footer>
 
-  <script type="module" src="js/pantry.min.js?v=18e7f4fd76"></script>
+  <script type="module" src="js/pantry.min.js?v=def04d3f79"></script>
 </body>
 </html>

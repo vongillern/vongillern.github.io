@@ -502,7 +502,7 @@ function renderField() {
   const role = (org) => site.experience.find((e) => e.org === org)?.role || '';
   $('#field').innerHTML = `<div class="container">
     ${secHead('Sec 06', 'Field work', `${esc(pi.years.split('–')[0])}–${esc(wc.years.split('–')[1])} · before Monotype`)}
-    <div class="title-row"><h2 class="h2 rv">Problems from the field.</h2><p class="lede rv">Three older problems, drawn as instruments. The demos are illustrations of the method.</p></div>
+    <div class="title-row"><h2 class="h2 rv">Problems from the field.</h2><p class="lede rv">Three older problems, each with a small demo of the method.</p></div>
     <div class="field-grid">
       <div class="panel p-igor rv">
         <div class="panel-bar"><span class="label"><b>${esc(ig.org)}</b> · ${esc(ig.years)}</span><span class="chip"><i></i>Illustration</span></div>

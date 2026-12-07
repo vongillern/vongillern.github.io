@@ -48,7 +48,7 @@ function initHero() {
     if (!hit) {
       sim.stop();
       out.mode.textContent = 'No match';
-      out.zone.textContent = 'This page knows a short word list only';
+      out.zone.textContent = 'This demo only knows a short word list';
       out.where.textContent = 'Try one of the examples';
       out.sw.style.setProperty('--c', 'transparent');
       out.hint.textContent = 'The real tablet asks an AI model, so it always lights a zone.';
@@ -59,7 +59,7 @@ function initHero() {
       out.zone.textContent = 'Dance party';
       out.where.textContent = 'All LEDs · 30 s';
       out.sw.style.setProperty('--c', 'conic-gradient(red, yellow, lime, cyan, blue, magenta, red)');
-      out.hint.textContent = 'The effect changes each 2 bars.';
+      out.hint.textContent = 'The effect changes every 2 bars.';
       const show = sim.show;
       const tick = () => { if (sim.show === show) out.mode.textContent = `Disco · ${show.look(sim.time()).name}`; };
       tick();
