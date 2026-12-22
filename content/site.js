@@ -179,10 +179,10 @@ export const site = {
       metrics: [
         { value: "1", label: "laser for 26 keys" },
         { value: "78", label: "fibres in three rotors" },
-        { value: "~24 h", label: "to print, on one printer" },
+        { value: "~25 h", label: "to print, on one printer" },
         { value: "0", label: "microcontrollers" },
       ],
-      stack: ["three.js", "manifold-3d", "Vite", "node:test", "ElevenLabs", "ffmpeg"],
+      stack: ["three.js", "manifold-3d", "Blender Cycles", "Vite", "node:test", "ElevenLabs", "ffmpeg"],
       // The details panel plays this film from screening.films.
       film: "enigma",
       // The module lights these stations in order: green to the reflector, red back to the lamp.
@@ -323,7 +323,7 @@ export const site = {
   screening: {
     host: "https://vongillern.blob.core.windows.net/public/",
     title: "Films made with code.",
-    lede: "Each frame is a function of time, so a browser renders it exactly, frame by frame. Press play for sound.",
+    lede: "Each frame is a function of time, so the computer renders it exactly, frame by frame. Press play for sound.",
     films: [
       {
         id: "enigma",
@@ -332,17 +332,17 @@ export const site = {
         kind: "Explainer",
         format: "9:16", w: 720, h: 1280,
         duration: "2:00",
-        date: "November 14, 2026",
+        date: "December 22, 2026",
         voice: "A synthetic narrator (ElevenLabs v4)",
         quote: "“No wire carries a single letter. Every letter travels as light.”",
-        made: "A two-minute explainer of the Optical Enigma: some history, the rotors, the fibres, the one-laser keyboard, and how it differs from the real Enigma I. Every part on screen is the actual CAD model, and every motion comes from its code: the key strokes, the pawls and the double step, the fibre routes and the light path. The lamps show what the machine really outputs for those keys, and the crib WETTERBERICHT slides along real ciphertext.",
-        picture: "three.js with the meshes of the real CAD, bloom on the light only, IBM Plex type",
+        made: "A two-minute explainer of the Optical Enigma: some history with the real patent and a real key sheet, the rotors, the fibres, the one-laser keyboard, and how it differs from the real Enigma I. Every part on screen is the actual CAD model, and every motion comes from its code: the key strokes, the pawls and the double step, the fibre routes and the light path. The lamps show what the machine really outputs for those keys, and the crib WETTERBERICHT slides along real ciphertext.",
+        picture: "Path traced in Blender Cycles with the meshes of the real CAD, scanned surfaces and archive papers, IBM Plex type",
         sound: "A synthetic narrator, music, and key sounds on the real key presses, from ElevenLabs",
         services: "ElevenLabs v4, Eleven Music, ElevenLabs Sound Effects, Gemini, Claude",
         poster: "assets/shots/film-enigma.webp",
         loop: "assets/shots/film-enigma-loop.mp4",
         loopPoster: "assets/shots/film-enigma-loop-poster.webp",
-        folder: "enigma-light/9x16-r2/",
+        folder: "enigma-light/9x16-r3/",
         mp4: "enigma-light-9x16-720p.mp4",
         page: "enigma-light/index.html",
       },
