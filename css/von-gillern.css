@@ -1,0 +1,188 @@
+/* The von Gillern case study (von-gillern.html). It uses the site styles and css/pantry.css too. */
+
+.vg { --draft: #A3A9B2; }
+.vg .pt-h1 { max-width: 16ch; }
+.vg q { quotes: "“" "”"; }
+.vg code { font: .88em var(--mono); color: var(--text); }
+.vg .pt-footage { margin-top: clamp(24px, 3vw, 40px); }
+.vg .pt-footage-marks button { padding: 8px 14px; align-items: center; font-size: 13.5px; }
+.vg .pt-footage-marks button b { padding-top: 0; }
+.vg .pt-time b { color: var(--text); font-weight: 500; }
+.vg figcaption { color: var(--dim); }
+
+/* ---------- The arms: a picture, my note, and the answer ---------- */
+.vg-arms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.vg-arms li { display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--panel-2); }
+.vg-arms img { width: 100%; height: auto; background: #06070A; }
+.vg-arms div { display: flex; flex-direction: column; gap: 10px; padding: 16px 16px 18px; border-top: 1px solid var(--line); }
+.vg-arms q { color: var(--text); font-size: 17px; line-height: 1.38; letter-spacing: -.01em; }
+.vg-arms p:not(.label) { color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+
+.vg-faces { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 56px; align-items: center; margin-top: clamp(48px, 5vw, 76px); }
+.vg-faces .pt-h3 { margin-top: 10px; }
+.vg-faces ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.vg-faces img { width: 100%; height: auto; border: 1px solid var(--line); }
+.vg-faces li .label { display: block; margin-top: 10px; }
+
+/* ---------- One frame in three states ---------- */
+.vg-states { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 clamp(40px, 4.5vw, 64px); }
+.vg-states img { width: 100%; height: auto; border: 1px solid var(--line); }
+.vg-states .label { display: block; margin-top: 10px; }
+.vg-verdict { margin-top: clamp(40px, 4.5vw, 64px); }
+.vg-verdict .pt-callout-t { max-width: 34ch; line-height: 1.22; }
+
+/* ---------- One fault ---------- */
+.vg-fault { padding-top: 26px; border-top: 1px solid var(--line-2); }
+.vg-fault + .vg-fault { margin-top: clamp(72px, 8vw, 120px); }
+.vg-fault-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 14px 48px; align-items: end; margin-bottom: 24px; }
+.vg-fault-head .label { color: var(--lime); }
+.vg-fault-head .pt-h3 { margin: 10px 0 0; max-width: 24ch; }
+.vg-said { color: var(--muted); font-size: 16px; line-height: 1.5; }
+.vg-said .label { display: block; margin-bottom: 6px; color: var(--dim); }
+.vg-said q { color: var(--text); font-size: 18px; letter-spacing: -.01em; }
+.vg-why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 56px; margin-top: 24px; }
+.vg-why p:not(.label) { margin-top: 8px; color: #C3C8CF; font-size: 16px; line-height: 1.6; }
+.vg-why--chart { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.vg-why--chart > div { display: grid; gap: 24px; }
+/* A picture beside its cause and correction. */
+.vg-side { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 48px; align-items: start; }
+.vg-side + .vg-cmp { margin-top: 24px; }
+.vg-side .vg-why { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+.vg-why p.vg-open-end { color: var(--muted); }
+.vg-open-end b { color: var(--amber); font-weight: 500; }
+
+/* ---------- Two pictures and a line that moves ---------- */
+/* Without the script the line stays in the middle. */
+.vg-wipe-view { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #05070C; --x: 50%; }
+.vg-wipe-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vg-wipe-view img + img { clip-path: inset(0 0 0 var(--x)); }
+.vg-wipe-view::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: var(--text); pointer-events: none; }
+.vg-wipe-view .knob { position: absolute; left: var(--x); top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; display: grid; place-items: center; border-radius: 50%; background: var(--text); color: #0B0C0E; font: 14px var(--mono); pointer-events: none; z-index: 1; }
+.vg-wipe-view input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.vg-wipe-view input:focus-visible ~ .knob { outline: 2px solid var(--lime); outline-offset: 3px; }
+.vg:not(.js) .vg-wipe-view .knob, .vg:not(.js) .vg-wipe-view input { display: none; }
+.vg-tag { position: absolute; top: 12px; padding: 5px 8px; background: rgba(11, 12, 14, .82); color: var(--text); pointer-events: none; }
+.vg-tag.a { left: 12px; }
+.vg-tag.b { right: 12px; color: var(--lime); }
+
+/* ---------- Two clips on the same frame ---------- */
+.vg-cmp-view { position: relative; background: #05070C; }
+.vg-cmp video { display: block; width: 100%; height: auto; aspect-ratio: 32 / 9; }
+.vg-cmp.live video { position: absolute; inset: 0; height: 100%; opacity: 0; pointer-events: none; }
+.vg-cmp-pair { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: var(--line); }
+.vg-cmp-pair > div { position: relative; }
+.vg-cmp-pair canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #05070C; }
+.vg-cmp-ctl { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--line); }
+.vg-cmp-ctl button { min-width: 44px; height: 36px; padding: 0 12px; border: 1px solid var(--line-2); color: var(--text); font: 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; transition: border-color .2s; }
+.vg-cmp-ctl button:hover { border-color: var(--lime); }
+.vg-cmp-ctl .play { min-width: 74px; }
+.vg-cmp-ctl .speed { color: var(--muted); }
+.vg-cmp-ctl input { flex: 1; min-width: 0; height: 36px; accent-color: var(--lime); }
+.vg-cmp .pt-stage-bar b { color: var(--lime); }
+.vg-cap { padding: 10px 14px 14px; border-top: 1px solid var(--line); text-transform: none; letter-spacing: .02em; font-size: 11.5px; line-height: 1.5; }
+.vg-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: var(--line); }
+.vg-pair > div { position: relative; }
+.vg-pair img { width: 100%; height: auto; }
+
+/* ---------- The opening: three rows of five frames ---------- */
+.vg-open { display: grid; gap: 14px; padding: 14px; }
+.vg-open > div { display: grid; grid-template-columns: 128px repeat(5, minmax(0, 1fr)); gap: 6px; align-items: center; }
+.vg-open img { width: 100%; height: auto; }
+.vg-open .t { color: var(--dim); text-align: center; }
+.vg-open .n { color: var(--text); padding-right: 10px; }
+
+/* ---------- Charts ---------- */
+.vg-chart { border: 1px solid var(--line); background: var(--panel-2); }
+.vg-chart-body { position: relative; padding: 14px 14px 6px; }
+.vg-chart svg { width: 100%; height: auto; max-width: 620px; margin: 0 auto; overflow: visible; }
+.vg-chart svg + p { margin-top: 14px; }
+.vg-chart .g { stroke: var(--line); }
+.vg-chart .z { stroke: var(--line-2); }
+.vg-chart .ln { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.vg-chart .draft { stroke: var(--draft); }
+.vg-chart .final { stroke: var(--lime); }
+.vg-chart circle.draft { fill: var(--draft); stroke: var(--panel-2); stroke-width: 1.5; }
+.vg-chart circle.final { fill: var(--lime); stroke: var(--panel-2); stroke-width: 1.5; }
+.vg-chart text { font: 12.5px var(--mono); fill: var(--muted); }
+.vg-chart text.n { fill: var(--text); }
+.vg-chart .cross { stroke: var(--muted); stroke-dasharray: 2 3; visibility: hidden; }
+.vg-chart .cross.on { visibility: visible; }
+.vg-key { display: flex; align-items: center; gap: 8px; color: var(--text); }
+.vg-key i { width: 16px; height: 2px; background: var(--c); }
+.vg-read { min-height: 18px; padding: 0 14px 12px; color: var(--muted); text-transform: none; letter-spacing: .02em; }
+.vg-chart details { border-top: 1px solid var(--line); }
+.vg-chart summary { padding: 10px 14px; cursor: pointer; color: var(--dim); }
+.vg-chart summary:hover { color: var(--text); }
+.vg-chart details div { max-height: 220px; overflow: auto; padding: 0 14px 14px; }
+.vg-chart table { width: 100%; border-collapse: collapse; font: 12px var(--mono); color: var(--muted); }
+.vg-chart th { text-align: right; font-weight: 400; color: var(--text); padding: 4px 0; }
+.vg-chart td { text-align: right; padding: 3px 0; border-top: 1px solid var(--line); }
+.vg-chart th:first-child, .vg-chart td:first-child { text-align: left; }
+
+/* ---------- All 25 ---------- */
+.vg-list { border-top: 1px solid var(--line); }
+.vg-list li { display: grid; grid-template-columns: 34px 70px minmax(0, 4fr) 104px minmax(0, 6fr); gap: 6px 20px; padding: 13px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.vg-list h3 { font-size: 16px; line-height: 1.4; font-weight: 500; letter-spacing: -.005em; }
+.vg-list p { color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+.vg-list .num, .vg-list .pr { color: var(--dim); }
+.vg-st { white-space: nowrap; color: var(--text); }
+.vg-st::before { content: attr(data-m); display: inline-block; width: 1.5em; color: var(--c); }
+.vg-st.y { --c: var(--lime); }
+.vg-st.p { --c: var(--amber); }
+.vg-st.o { --c: #FF7A70; }
+
+/* ---------- The mistakes in the process ---------- */
+.vg-slips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 56px; }
+.vg-slips > li { border-top: 1px solid var(--line-2); padding-top: 16px; }
+.vg-slips h3 { margin: 8px 0 10px; font-size: 21px; line-height: 1.2; letter-spacing: -.015em; }
+.vg-slips p:not(.label) { color: #C3C8CF; font-size: 15.5px; line-height: 1.6; }
+.vg-slips p + p { margin-top: 10px; }
+.vg-slips .rule-now { color: var(--muted); }
+.vg-slips .rule-now b { color: var(--lime); font-weight: 500; }
+.vg-slips .pt-code { margin: 12px 0 0; font-size: 11.5px; white-space: pre-wrap; }
+.vg-days { margin: clamp(56px, 6vw, 88px) 0 16px; }
+.vg .pt-time li { grid-template-columns: 150px minmax(0, 1fr); }
+
+/* ---------- What is still weak ---------- */
+.vg-weak { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.vg-weak > li { border: 1px solid var(--line); background: var(--panel-2); }
+.vg-weak img { width: 100%; height: auto; }
+.vg-weak > li > div:last-child { padding: 16px 18px 20px; border-top: 1px solid var(--line); }
+.vg-weak .label { color: var(--amber); }
+.vg-weak h3 { margin: 8px 0; font-size: 21px; letter-spacing: -.015em; }
+.vg-weak p:not(.label) { color: var(--muted); font-size: 15px; line-height: 1.55; }
+
+@media (max-width: 1100px) {
+  .vg-arms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 899px) {
+  .vg-faces, .vg-fault-head, .vg-why, .vg-why--chart, .vg-slips, .vg-side, .vg-weak { grid-template-columns: minmax(0, 1fr); }
+  .vg-list li { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 6px 12px; }
+  .vg-list .num { grid-area: 1 / 1; }
+  .vg-list .pr { grid-area: 1 / 2; }
+  .vg-list .vg-st { grid-area: 1 / 3; }
+  .vg-list h3 { grid-column: 2 / 4; }
+  .vg-list p { grid-column: 2 / 4; }
+  .vg-open > div { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .vg-open .n { grid-column: 1 / -1; padding: 0; }
+  .vg-open .head .n { display: none; }
+}
+@media (max-width: 899px) {
+  .vg .pt-time li { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .vg-states { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .vg-cmp-pair, .vg-fault .vg-pair { grid-template-columns: minmax(0, 1fr); }
+  .vg-cmp-ctl { flex-wrap: wrap; }
+  .vg-cmp-ctl input { order: -1; flex: 1 0 100%; }
+  .vg-cmp-ctl .speed { margin-left: auto; }
+  .vg-tag { top: 8px; }
+  .vg-tag.a { left: 8px; }
+  .vg-tag.b { right: 8px; }
+  .vg-cmp-pair .vg-tag.b, .vg-pair .vg-tag.b { right: auto; left: 8px; }
+  .vg-open { padding: 10px; }
+  .vg-open .t { font-size: 9px; }
+}
+@media (max-width: 480px) {
+  .vg-arms { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}

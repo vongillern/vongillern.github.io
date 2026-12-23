@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>von Gillern — a film and the 25 faults in its first draft · Jon von Gillern</title>
+  <meta name="description" content="How a 45-second film of a coat of arms got better: my notes, a critic with no history of the project, 25 faults, and the corrections frame by frame.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0B0C0E">
+  <meta name="color-scheme" content="dark">
+  <meta name="author" content="Jon von Gillern">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jon von Gillern">
+  <meta property="og:title" content="A film and the 25 faults in its first draft">
+  <meta property="og:description" content="A 45-second film of a coat of arms: the critique of its first draft, and the corrections frame by frame.">
+  <meta property="og:image" content="https://vongillern.github.io/assets/og-von-gillern.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A coat of arms in gold, silver, blue and red on a stone wall in window light. Below it, the name von Gillern in gold on dark stone.">
+  <meta property="og:url" content="https://vongillern.github.io/von-gillern.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://vongillern.github.io/assets/og-von-gillern.jpg">
+  <link rel="canonical" href="https://vongillern.github.io/von-gillern.html">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.min.css?v=793c93efad">
+      <link rel="stylesheet" href="css/pantry.min.css?v=6267c472c2">
+  <link rel="stylesheet" href="css/von-gillern.min.css?v=a52682076b">
+</head>
+<body class="pt vg">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grid-overlay" aria-hidden="true"><div class="container"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+
+  <header class="pt-hud">
+    <div class="container">
+      <a class="pt-back label" href="./"><span aria-hidden="true">←</span> Jon von Gillern</a>
+      <span class="pt-hud-c label">Case study · <b>von Gillern</b></span>
+      <nav class="pt-nav label" aria-label="Chapters">
+        <a href="#arms">Arms</a><a href="#critic">Critic</a><a href="#faults">Faults</a><a href="#all">All 25</a><a href="#process">Process</a><a href="#status">Status</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="pt-hero">
+      <div class="container">
+        <div class="sec-head"><span class="label sh">Case study</span><span class="label sh">von Gillern</span><span class="label">December 2026 · 3D · Film · AI</span></div>
+        <div class="pt-hero-copy">
+          <h1 class="pt-h1">A film and the 25 faults in its first draft</h1>
+          <p class="pt-lede">This is the von Gillern coat of arms as a 45-second film. I wrote the notes, and Claude wrote the code: the models, the light, the motion and the mix. When the draft was done, a second Claude that had never seen the project went through it from start to end and sent back 25 faults. This page shows what was wrong, what changed, and what is still weak.</p>
+        </div>
+
+        <figure class="pt-footage" id="footage">
+          <div class="pt-stage-bar"><span class="label">von Gillern · the final film</span><span class="label num">0:45 · 1080p · sound on</span></div>
+          <div class="pt-footage-body">
+            <video controls playsinline preload="metadata" poster="assets/shots/vg-film-poster.webp" width="1280" height="720" aria-describedby="footage-cap">
+              <source src="https://vongillern.blob.core.windows.net/public/von-gillern-film/hls-v2/master.m3u8" type="application/vnd.apple.mpegurl">
+              <source src="https://vongillern.blob.core.windows.net/public/von-gillern-film/von-gillern-film-v2-720p.mp4" type="video/mp4">
+            </video>
+            <ol class="pt-footage-marks">
+              <li><button type="button" data-t="0"><b class="num">0:00</b><span>A narrow light crosses the star.</span></button></li>
+              <li><button type="button" data-t="12.4"><b class="num">0:12</b><span>The steel rim hits the wall.</span></button></li>
+              <li><button type="button" data-t="14.8"><b class="num">0:14</b><span>Liquid gold fills the seams.</span></button></li>
+              <li><button type="button" data-t="16.6"><b class="num">0:17</b><span>The small shield lands.</span></button></li>
+              <li><button type="button" data-t="24.8"><b class="num">0:24</b><span>The quiet bar.</span></button></li>
+              <li><button type="button" data-t="27.2"><b class="num">0:27</b><span>The largest hit.</span></button></li>
+              <li><button type="button" data-t="29.3"><b class="num">0:29</b><span>The leaves unroll, up close.</span></button></li>
+              <li><button type="button" data-t="38.3"><b class="num">0:38</b><span>Gold writes the name.</span></button></li>
+            </ol>
+          </div>
+          <figcaption class="label" id="footage-cap">Rendered in Blender Cycles. The music was made first, with ElevenLabs, and the parts land on its hits. The stone wall is a CC0 scan from Poly Haven.</figcaption>
+        </figure>
+
+        <div class="dr-met pt-met">
+          <div><span class="v num">25</span><span class="label">faults in the first draft</span></div>
+          <div><span class="v num">14 + 11</span><span class="label">fixed in full + in part</span></div>
+          <div><span class="v num">8 min</span><span class="label">for the critique</span></div>
+          <div><span class="v num">27 h</span><span class="label">from first message to final film</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pt-sec" id="arms" aria-labelledby="h-arms">
+      <div class="container">
+        <div class="rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="sec-head"><span class="label sh">01</span><span class="label sh">The arms</span><span class="label">December 21, 5 to 9 pm</span></div>
+        <div class="pt-intro">
+          <h2 id="h-arms" class="pt-h2">Each version got one round of notes.</h2>
+          <p>I had a picture of the arms that I stitched together in GIMP from AI-generated parts. I asked for the same design as real 3D geometry. My part was to look at the renders and write back what bothered me. These are four of the five versions, with the note that came next.</p>
+        </div>
+        <ol class="vg-arms">
+          <li><img src="assets/shots/vg-arms-1.webp" width="720" height="864" alt="Version 1: jagged, very ornate leaves around the shield, and bright polished metal on black." decoding="async"><div><p class="label">Version 1 · 5:38 pm</p><q>it seems like you made them monstera leaves?</q><p>I looked at three other styles first: ribbons, scrolls and a cape. Then I went back to this one and asked for smoother curves.</p></div></li>
+          <li><img src="assets/shots/vg-arms-2.webp" width="720" height="864" alt="Version 2: broad smooth leaves with large gaps, and plain satin surfaces." decoding="async"><div><p class="label">Version 2 · 7:23 pm</p><q>Now it looks too late 90s render.</q><p>Photographed scratches, smudges and dust went onto the metal. The black void became a plaster wall with light from one window.</p></div></li>
+          <li><img src="assets/shots/vg-arms-3.webp" width="720" height="864" alt="Version 4: worn metal, dense leaves, two large lilies on each red band." decoding="async"><div><p class="label">Version 4 · 8:27 pm</p><q>His eyes look wonky, give him some work.</q><p>A new face, three flat lilies on each band in place of two thick ones, and no more poles under the crest symbols.</p></div></li>
+          <li><img src="assets/shots/vg-arms-4.webp" width="720" height="864" alt="Version 5: a darker bronze face on a smaller shield, three lilies on each band, and no light behind the parts." decoding="async"><div><p class="label">Version 5 · 9:17 pm</p><q>I don't like the back lighting. Keep them but turn them off.</q><p>The glow behind the parts went off. This picture became the look of the film.</p></div></li>
+        </ol>
+
+        <div class="vg-faces">
+          <div class="pt-text">
+            <h3 class="pt-h3">The face took three tries.</h3>
+            <p>Code is good at rivets, ribs and spirals. It was bad at a face. The first two were sculpted in Python. One stood out too far from the shield, and the next had eyes that I called wonky.</p>
+            <p>The third starts from the face in my own picture. One model sharpened it and turned the metal to plain grey clay. A second model made a 3D shape from the clay, and a script read the front of that shape as a height map. It's the one part of the arms that didn't start as code. The critic later called its close-up the best shot in the film.</p>
+          </div>
+          <ol>
+            <li><img src="assets/shots/vg-head-1.webp" width="640" height="640" alt="The first face: round and polished, with a wide mustache." loading="lazy" decoding="async"><span class="label">1 · Python</span></li>
+            <li><img src="assets/shots/vg-head-2.webp" width="640" height="640" alt="The second face: a flat gold relief with closed, swollen eyes." loading="lazy" decoding="async"><span class="label">2 · Python, flatter</span></li>
+            <li><img src="assets/shots/vg-head-3.webp" width="640" height="640" alt="The third face: dark bronze with deep lines and heavy eyelids." loading="lazy" decoding="async"><span class="label">3 · From my picture</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="pt-sec" id="critic" aria-labelledby="h-critic">
+      <div class="container">
+        <div class="rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="sec-head"><span class="label sh">02</span><span class="label sh">The critic</span><span class="label">December 22, 2:51 pm</span></div>
+        <div class="pt-intro">
+          <h2 id="h-critic" class="pt-h2">A critic with no history of the project</h2>
+          <p>Version 1 of the film was done the same night, and I liked it. Then I asked for one good enough to impress someone who does this for a living. When Claude thought it was done, that was only the first draft: a fresh Claude had to <q>critique it like a picky expert</q>, and then came another full pass.</p>
+        </div>
+        <ol class="vg-states">
+          <li><img src="assets/shots/vg-state-v1.webp" width="960" height="540" alt="Version 1: the arms on a dark plaster wall." loading="lazy" decoding="async"><span class="label">Version 1 · 11:29 pm</span></li>
+          <li><img src="assets/shots/vg-state-draft.webp" width="960" height="540" alt="The first draft of version 2: the arms on a stone wall in window light." loading="lazy" decoding="async"><span class="label">Version 2, first draft · 2:51 pm</span></li>
+          <li><img src="assets/shots/vg-state-final.webp" width="960" height="540" alt="The final film: the same frame with a sharper wall, wear on the rim and deeper shadows." loading="lazy" decoding="async"><span class="label">Version 2, final · 6 pm</span></li>
+        </ol>
+        <div class="pt-grid">
+          <div><p class="label">No history</p><p>It got the film, the raw frames and the sound. It saw none of the conversation, so it didn't know which shots had been hard to make.</p></div>
+          <div><p class="label">Eyes first</p><p>It had to watch the whole film before it read the shot list. That way it judged the screen, and only later the plan.</p></div>
+          <div><p class="label">Proof for each fault</p><p>Every fault needed frame numbers, the place in the picture, why a professional would notice, and a correction that fits in one pass.</p></div>
+          <div><p class="label">A ranking</p><p>At most 25 faults, worst first, each marked must, should or nice. It used all 25: 12 must, 11 should and 2 nice.</p></div>
+          <div><p class="label">Fixed taste</p><p>My rules were not up for debate: real wear on the metal, strong contrast, no glow behind the parts, and nobody touches the bronze face.</p></div>
+          <div><p class="label">A keep list</p><p>It also had to name what already worked, so that the second pass would not break it. Six things went on that list.</p></div>
+        </div>
+        <div class="pt-callout vg-verdict">
+          <p class="label">The verdict, after 7½ minutes and 83 tool calls</p>
+          <p class="pt-callout-t"><q>The models, the metals, and the still frames of the detail shots are near top-tier, but the effects and the motion of the parts are not.</q></p>
+          <p>It also said that every fault had a clear cause in the code, and that one full pass could correct them. The second pass took about an hour, before the final render.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pt-sec" id="faults" aria-labelledby="h-faults">
+      <div class="container">
+        <div class="rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="sec-head"><span class="label sh">03</span><span class="label sh">The faults</span><span class="label">First draft against final film</span></div>
+        <div class="pt-intro">
+          <h2 id="h-faults" class="pt-h2">Eight corrections, frame by frame</h2>
+          <p>The draft is on the left, and the final film is on the right. The music and its hits stayed the same, so both sides show the same moment. Drag a picture, or stop a clip and step through it one frame at a time.</p>
+        </div>
+
+        <article class="vg-fault">
+          <div class="vg-fault-head">
+            <div><p class="label">Faults 1 and 2 · must</p><h3 class="pt-h3">Sparks that started in the air</h3></div>
+            <p class="vg-said"><span class="label">The critic</span><q>The sparks look like flat orange sticks.</q></p>
+          </div>
+          <div class="vg-side">
+          <figure class="pt-stage">
+            <div class="pt-stage-bar"><span class="label">A lily lands on the red band</span><span class="label">Frame 455 · 19.0 s</span></div>
+            <div class="vg-wipe-view">
+              <img src="assets/shots/vg-spark-draft.webp" width="1280" height="720" alt="The first draft: a dense fan of square salmon sticks beside a gold lily." loading="lazy" decoding="async">
+              <img src="assets/shots/vg-spark-final.webp" width="1280" height="720" alt="The final film: smaller sparks, pale at the head and orange at the tail, around the lily." loading="lazy" decoding="async">
+              <span class="label vg-tag a">First draft</span><span class="label vg-tag b">Final</span>
+              <input type="range" min="0" max="100" step="1" value="50" aria-label="Move the line between the first draft and the final film">
+              <span class="knob" aria-hidden="true">↔</span>
+            </div>
+            <figcaption class="label vg-cap">A crop of about a third of the picture. Drag the line.</figcaption>
+          </figure>
+          <div class="vg-why">
+            <div><p class="label">Cause</p><p>All six lilies used one height for their sparks. The shield is curved, so the burst began beside the lily, over empty enamel.</p><p>The color was a naming accident. Each spark has a temperature that sets its color, stored under the name <code>heat</code>. Blender keeps that name for smoke and fire, so the shader read zero for every spark and painted them all the same salmon. It gave no error.</p></div>
+            <div><p class="label">Correction</p><p>Sparks now start on the outline of the part that lands. With a new name for the temperature, each spark is pale at the head and orange at the tail.</p><p class="vg-open-end"><b>Still open.</b> In close-ups like this one, they are flat strips with square ends.</p></div>
+          </div>
+          </div>
+        </article>
+        <article class="vg-fault">
+          <div class="vg-fault-head">
+            <div><p class="label">Fault 3 · must</p><h3 class="pt-h3">Dust that turned leaves into glass</h3></div>
+            <p class="vg-said"><span class="label">The critic</span><q>a professional reads it as an alpha error</q></p>
+          </div>
+          <figure class="pt-stage">
+            <div class="pt-stage-bar"><span class="label">The leaves on the left side</span><span class="label">Frame 700 · frame 760</span></div>
+            <div class="vg-pair">
+              <div><img src="assets/shots/vg-dust-draft.webp" width="960" height="540" alt="The first draft: the front blue leaf is sharp, and the gold leaves behind it look transparent." loading="lazy" decoding="async"><span class="label vg-tag a">First draft</span></div>
+              <div><img src="assets/shots/vg-dust-final.webp" width="960" height="540" alt="The final film: all the leaves are solid, with hard shadows on the stone." loading="lazy" decoding="async"><span class="label vg-tag b">Final</span></div>
+            </div>
+            <figcaption class="label vg-cap">The final film has a different camera here, so the two frames are 2.5 seconds apart.</figcaption>
+          </figure>
+          <div class="vg-why">
+            <div><p class="label">Cause</p><p>The dust is a set of large, soft pictures that face the camera. Some of them hung between the leaves. The front leaf stayed sharp, and the leaves behind it faded into the wall.</p></div>
+            <div><p class="label">Correction</p><p>All the dust is now flat against the wall, behind every part.</p></div>
+          </div>
+        </article>
+        <article class="vg-fault">
+          <div class="vg-fault-head">
+            <div><p class="label">Faults 4 and 5 · must</p><h3 class="pt-h3">A name that was hard to read</h3></div>
+            <p class="vg-said"><span class="label">The critic</span><q>At phone size it reads ‘Gittern’.</q></p>
+          </div>
+          <div class="vg-side">
+          <figure class="pt-stage">
+            <div class="pt-stage-bar"><span class="label">The name in the last shot</span><span class="label">Frame 1000 · 41.7 s</span></div>
+            <div class="vg-wipe-view">
+              <img src="assets/shots/vg-name-draft.webp" width="1280" height="720" alt="The first draft: thin gold letters on brown stone, with a wall joint behind them." loading="lazy" decoding="async">
+              <img src="assets/shots/vg-name-final.webp" width="1280" height="720" alt="The final film: larger gold letters on a slab of dark stone." loading="lazy" decoding="async">
+              <span class="label vg-tag a">First draft</span><span class="label vg-tag b">Final</span>
+              <input type="range" min="0" max="100" step="1" value="50" aria-label="Move the line between the first draft and the final film">
+              <span class="knob" aria-hidden="true">↔</span>
+            </div>
+            <figcaption class="label vg-cap">Half of the picture. Drag the line.</figcaption>
+          </figure>
+          <div class="vg-why">
+            <div><p class="label">Cause</p><p>The letters were gold on gold-brown stone, with a wall joint behind them and the shadow of the arms on top.</p><p>They were also pushed out through the wall. For a few frames only pieces of letters showed, and the word was complete before its hit in the music.</p></div>
+            <div><p class="label">Correction</p><p>The name has its own slab of dark, smooth stone, and larger letters.</p><p>Liquid gold writes it from left to right. The last letter fills just before the hit, and the hit lights the full name.</p></div>
+          </div>
+          </div>
+          <figure class="pt-stage vg-cmp" data-a="922" data-n="56" data-hit="946">
+            <div class="pt-stage-bar"><span class="label">The name arrives</span><span class="label num vg-cmp-f">Draft on the left, final on the right</span></div>
+            <div class="vg-cmp-view">
+              <video src="assets/shots/vg-title.mp4" poster="assets/shots/vg-title.webp" width="1920" height="540" controls muted loop playsinline preload="none" aria-label="Two clips side by side: the name comes through the wall in the first draft, and liquid gold writes it in the final film."></video>
+            </div>
+            <figcaption class="label vg-cap">2.3 seconds, up to the last hit of the music at frame 954.</figcaption>
+          </figure>
+        </article>
+        <article class="vg-fault">
+          <div class="vg-fault-head">
+            <div><p class="label">Faults 6, 7 and 13 · two must, one should</p><h3 class="pt-h3">A shield with no weight</h3></div>
+            <p class="vg-said"><span class="label">The critic</span><q>The small gold shield stalls before it lands.</q></p>
+          </div>
+          <figure class="pt-stage vg-cmp" data-a="378" data-n="66" data-hit="415">
+            <div class="pt-stage-bar"><span class="label">The small shield lands</span><span class="label num vg-cmp-f">Draft on the left, final on the right</span></div>
+            <div class="vg-cmp-view">
+              <video src="assets/shots/vg-land.mp4" poster="assets/shots/vg-land.webp" width="1920" height="540" controls muted loop playsinline preload="none" aria-label="Two clips side by side: the small gold shield flies onto the large shield, and the bronze face comes out of it."></video>
+            </div>
+            <figcaption class="label vg-cap">2.8 seconds. The hit is at frame 415. Step from 410 to 415 to see the draft stall. Step from 378 to 379 to see a new fault in the final film.</figcaption>
+          </figure>
+          <div class="vg-why vg-why--chart"><figure class="vg-chart"><div class="pt-stage-bar"><span class="label">How far the shield still has to go</span><span class="label">Part of the start distance</span></div><div class="vg-chart-body"><svg viewBox="0 0 480 262" data-x0="50" data-dx="11.8" role="img" aria-label="Two lines. In the first draft the shield comes in at an almost constant speed. In the final film it hangs at about 60 percent, then falls faster and faster."><line class="g" x1="50" x2="463.0" y1="14.0" y2="14.0"/><text x="42" y="18.0" text-anchor="end">100%</text><line class="g" x1="50" x2="463.0" y1="122.0" y2="122.0"/><text x="42" y="126.0" text-anchor="end">50%</text><line class="z" x1="50" x2="463.0" y1="230.0" y2="230.0"/><text x="42" y="234.0" text-anchor="end">0%</text><text x="50" y="256">1.3 s before</text><text x="415.8" y="256" text-anchor="middle">hit</text><line class="cross" y1="14" y2="230"/><path class="ln draft" d="M50.0 14.0L61.8 17.2L73.6 21.2L85.4 25.2L97.2 29.7L109.0 34.5L120.8 39.3L132.6 44.5L144.4 49.7L156.2 55.4L168.0 61.4L179.8 67.4L191.6 73.4L203.4 80.2L215.2 87.1L227.0 93.9L238.8 101.1L250.6 108.3L262.4 116.0L274.2 124.0L286.0 132.0L297.8 140.1L309.6 148.5L321.4 156.9L333.2 165.8L345.0 175.0L356.8 184.2L368.6 193.5L380.4 203.1L392.2 212.7L404.0 222.8L415.8 229.2L427.6 228.8L439.4 229.6L451.2 230.0L463.0 229.6"/><circle class="draft" cx="50.0" cy="14.0" r="4"/><circle class="draft" cx="61.8" cy="17.2" r="4"/><circle class="draft" cx="73.6" cy="21.2" r="4"/><circle class="draft" cx="85.4" cy="25.2" r="4"/><circle class="draft" cx="97.2" cy="29.7" r="4"/><circle class="draft" cx="109.0" cy="34.5" r="4"/><circle class="draft" cx="120.8" cy="39.3" r="4"/><circle class="draft" cx="132.6" cy="44.5" r="4"/><circle class="draft" cx="144.4" cy="49.7" r="4"/><circle class="draft" cx="156.2" cy="55.4" r="4"/><circle class="draft" cx="168.0" cy="61.4" r="4"/><circle class="draft" cx="179.8" cy="67.4" r="4"/><circle class="draft" cx="191.6" cy="73.4" r="4"/><circle class="draft" cx="203.4" cy="80.2" r="4"/><circle class="draft" cx="215.2" cy="87.1" r="4"/><circle class="draft" cx="227.0" cy="93.9" r="4"/><circle class="draft" cx="238.8" cy="101.1" r="4"/><circle class="draft" cx="250.6" cy="108.3" r="4"/><circle class="draft" cx="262.4" cy="116.0" r="4"/><circle class="draft" cx="274.2" cy="124.0" r="4"/><circle class="draft" cx="286.0" cy="132.0" r="4"/><circle class="draft" cx="297.8" cy="140.1" r="4"/><circle class="draft" cx="309.6" cy="148.5" r="4"/><circle class="draft" cx="321.4" cy="156.9" r="4"/><circle class="draft" cx="333.2" cy="165.8" r="4"/><circle class="draft" cx="345.0" cy="175.0" r="4"/><circle class="draft" cx="356.8" cy="184.2" r="4"/><circle class="draft" cx="368.6" cy="193.5" r="4"/><circle class="draft" cx="380.4" cy="203.1" r="4"/><circle class="draft" cx="392.2" cy="212.7" r="4"/><circle class="draft" cx="404.0" cy="222.8" r="4"/><circle class="draft" cx="415.8" cy="229.2" r="4"/><circle class="draft" cx="427.6" cy="228.8" r="4"/><circle class="draft" cx="439.4" cy="229.6" r="4"/><circle class="draft" cx="451.2" cy="230.0" r="4"/><circle class="draft" cx="463.0" cy="229.6" r="4"/><path class="ln final" d="M50.0 14.0L61.8 15.9L73.6 18.6L85.4 22.0L97.2 25.8L109.0 30.0L120.8 34.5L132.6 39.9L144.4 45.2L156.2 50.5L168.0 56.2L179.8 61.9L191.6 67.6L203.4 72.9L215.2 77.9L227.0 82.5L238.8 87.0L250.6 90.8L262.4 93.9L274.2 96.9L286.0 98.8L297.8 100.3L309.6 101.5L321.4 102.2L333.2 103.4L345.0 106.0L356.8 112.1L368.6 123.1L380.4 140.3L392.2 165.4L404.0 199.2L415.8 228.9L427.6 229.6L439.4 228.9L451.2 229.2L463.0 230.0"/><circle class="final" cx="50.0" cy="14.0" r="4"/><circle class="final" cx="61.8" cy="15.9" r="4"/><circle class="final" cx="73.6" cy="18.6" r="4"/><circle class="final" cx="85.4" cy="22.0" r="4"/><circle class="final" cx="97.2" cy="25.8" r="4"/><circle class="final" cx="109.0" cy="30.0" r="4"/><circle class="final" cx="120.8" cy="34.5" r="4"/><circle class="final" cx="132.6" cy="39.9" r="4"/><circle class="final" cx="144.4" cy="45.2" r="4"/><circle class="final" cx="156.2" cy="50.5" r="4"/><circle class="final" cx="168.0" cy="56.2" r="4"/><circle class="final" cx="179.8" cy="61.9" r="4"/><circle class="final" cx="191.6" cy="67.6" r="4"/><circle class="final" cx="203.4" cy="72.9" r="4"/><circle class="final" cx="215.2" cy="77.9" r="4"/><circle class="final" cx="227.0" cy="82.5" r="4"/><circle class="final" cx="238.8" cy="87.0" r="4"/><circle class="final" cx="250.6" cy="90.8" r="4"/><circle class="final" cx="262.4" cy="93.9" r="4"/><circle class="final" cx="274.2" cy="96.9" r="4"/><circle class="final" cx="286.0" cy="98.8" r="4"/><circle class="final" cx="297.8" cy="100.3" r="4"/><circle class="final" cx="309.6" cy="101.5" r="4"/><circle class="final" cx="321.4" cy="102.2" r="4"/><circle class="final" cx="333.2" cy="103.4" r="4"/><circle class="final" cx="345.0" cy="106.0" r="4"/><circle class="final" cx="356.8" cy="112.1" r="4"/><circle class="final" cx="368.6" cy="123.1" r="4"/><circle class="final" cx="380.4" cy="140.3" r="4"/><circle class="final" cx="392.2" cy="165.4" r="4"/><circle class="final" cx="404.0" cy="199.2" r="4"/><circle class="final" cx="415.8" cy="228.9" r="4"/><circle class="final" cx="427.6" cy="229.6" r="4"/><circle class="final" cx="439.4" cy="228.9" r="4"/><circle class="final" cx="451.2" cy="229.2" r="4"/><circle class="final" cx="463.0" cy="230.0" r="4"/><text class="n" x="262.4" y="158.7" text-anchor="end">First draft</text><text class="n" x="309.6" y="78.8">Final</text></svg></div><p class="vg-read label">One dot for each frame, from the motion code of each version.</p><details><summary class="label">All values</summary><div><table><thead><tr><th>Frame</th><th>First draft</th><th>Final</th></tr></thead><tbody><tr><td>384</td><td>100%</td><td>100%</td></tr><tr><td>385</td><td>99%</td><td>99%</td></tr><tr><td>386</td><td>97%</td><td>98%</td></tr><tr><td>387</td><td>95%</td><td>96%</td></tr><tr><td>388</td><td>93%</td><td>95%</td></tr><tr><td>389</td><td>91%</td><td>93%</td></tr><tr><td>390</td><td>88%</td><td>90%</td></tr><tr><td>391</td><td>86%</td><td>88%</td></tr><tr><td>392</td><td>83%</td><td>86%</td></tr><tr><td>393</td><td>81%</td><td>83%</td></tr><tr><td>394</td><td>78%</td><td>80%</td></tr><tr><td>395</td><td>75%</td><td>78%</td></tr><tr><td>396</td><td>72%</td><td>75%</td></tr><tr><td>397</td><td>69%</td><td>73%</td></tr><tr><td>398</td><td>66%</td><td>70%</td></tr><tr><td>399</td><td>63%</td><td>68%</td></tr><tr><td>400</td><td>60%</td><td>66%</td></tr><tr><td>401</td><td>56%</td><td>64%</td></tr><tr><td>402</td><td>53%</td><td>63%</td></tr><tr><td>403</td><td>49%</td><td>62%</td></tr><tr><td>404</td><td>45%</td><td>61%</td></tr><tr><td>405</td><td>42%</td><td>60%</td></tr><tr><td>406</td><td>38%</td><td>60%</td></tr><tr><td>407</td><td>34%</td><td>59%</td></tr><tr><td>408</td><td>30%</td><td>59%</td></tr><tr><td>409</td><td>25%</td><td>57%</td></tr><tr><td>410</td><td>21%</td><td>55%</td></tr><tr><td>411</td><td>17%</td><td>49%</td></tr><tr><td>412</td><td>12%</td><td>42%</td></tr><tr><td>413</td><td>8%</td><td>30%</td></tr><tr><td>414</td><td>3%</td><td>14%</td></tr><tr><td>415</td><td>0%</td><td>1%</td></tr><tr><td>416</td><td>1%</td><td>0%</td></tr><tr><td>417</td><td>0%</td><td>1%</td></tr><tr><td>418</td><td>0%</td><td>0%</td></tr><tr><td>419</td><td>0%</td><td>0%</td></tr></tbody></table></div></details></figure>
+            <div>
+              <div><p class="label">Cause</p><p>The shield came in at an almost constant speed, straight along the line of sight. In its last five frames the picture hardly changes.</p><p>Then a lamp in front of it turned the gold to flat peach, and the face came through a solid plate.</p></div>
+              <div><p class="label">Correction</p><p>The shield hangs, falls faster and faster, touches with one edge, and seats itself in three frames. The parts around it move back a little.</p><p>Six small lamps under its outline light the hit from below. The plate glows in the shape of the head before the face comes out.</p><p class="vg-open-end"><b>Still open.</b> The glow is a flat shape, and the face cuts through a plate that does not bend.</p></div>
+            </div>
+          </div>
+        </article>
+        <article class="vg-fault">
+          <div class="vg-fault-head">
+            <div><p class="label">Fault 8 · must</p><h3 class="pt-h3">Liquid gold like a neon tube</h3></div>
+            <p class="vg-said"><span class="label">The critic</span><q>At f367–376 the bead row looks like LED string lights.</q></p>
+          </div>
+          <figure class="pt-stage vg-cmp" data-a="352" data-n="44" data-hit="365">
+            <div class="pt-stage-bar"><span class="label">Gold fills the seams</span><span class="label num vg-cmp-f">Draft on the left, final on the right</span></div>
+            <div class="vg-cmp-view">
+              <video src="assets/shots/vg-gold.mp4" poster="assets/shots/vg-gold.webp" width="1920" height="540" controls muted loop playsinline preload="none" aria-label="Two clips side by side: lines of liquid gold run along the seams of the shield."></video>
+            </div>
+            <figcaption class="label vg-cap">1.8 seconds of the forge shot.</figcaption>
+          </figure>
+          <div class="vg-why">
+            <div><p class="label">Cause</p><p>The lines were pure white along their full length, with one width and one speed.</p></div>
+            <div><p class="label">Correction</p><p>A thick drop runs at the front, and only the drop is white. Behind it the gold cools to orange, then to metal. The beads no longer glow.</p></div>
+          </div>
+        </article>
+        <article class="vg-fault">
+          <div class="vg-fault-head">
+            <div><p class="label">Fault 11 · must</p><h3 class="pt-h3">A camera shake that buzzed</h3></div>
+            <p class="vg-said"><span class="label">The critic</span><q>The shake is a buzz, not weight.</q></p>
+          </div>
+          
+          <div class="vg-why vg-why--chart"><figure class="vg-chart"><div class="pt-stage-bar"><span class="label">Camera offset after the largest hit</span><span class="label">Pixels, 1920 wide</span></div><div class="vg-chart-body"><p class="vg-key label"><i style="--c:var(--draft)"></i>First draft: sideways, a new direction on each frame</p><svg viewBox="0 0 480 150" data-x0="44" data-dx="18.4" role="img" aria-label="First draft: sideways, a new direction on each frame. The largest offset is 6.7 pixels."><line class="g" x1="44" x2="467.2" y1="19.0" y2="19.0"/><text x="36" y="23.0" text-anchor="end">+8</text><line class="z" x1="44" x2="467.2" y1="75.0" y2="75.0"/><text x="36" y="79.0" text-anchor="end">0</text><line class="g" x1="44" x2="467.2" y1="131.0" y2="131.0"/><text x="36" y="135.0" text-anchor="end">-8</text><line class="cross" y1="0" y2="150"/><path class="ln draft" d="M44.0 75.0L62.4 75.0L80.8 75.0L99.2 121.9L117.6 35.1L136.0 107.9L154.4 49.8L172.8 93.9L191.2 61.7L209.6 84.8L228.0 68.7L246.4 79.2L264.8 72.2L283.2 76.4L301.6 74.3L320.0 75.0L338.4 75.0L356.8 75.0L375.2 75.0L393.6 75.0L412.0 75.0L430.4 75.0L448.8 75.0L467.2 75.0"/><circle class="draft" cx="44.0" cy="75.0" r="4"/><circle class="draft" cx="62.4" cy="75.0" r="4"/><circle class="draft" cx="80.8" cy="75.0" r="4"/><circle class="draft" cx="99.2" cy="121.9" r="4"/><circle class="draft" cx="117.6" cy="35.1" r="4"/><circle class="draft" cx="136.0" cy="107.9" r="4"/><circle class="draft" cx="154.4" cy="49.8" r="4"/><circle class="draft" cx="172.8" cy="93.9" r="4"/><circle class="draft" cx="191.2" cy="61.7" r="4"/><circle class="draft" cx="209.6" cy="84.8" r="4"/><circle class="draft" cx="228.0" cy="68.7" r="4"/><circle class="draft" cx="246.4" cy="79.2" r="4"/><circle class="draft" cx="264.8" cy="72.2" r="4"/><circle class="draft" cx="283.2" cy="76.4" r="4"/><circle class="draft" cx="301.6" cy="74.3" r="4"/><circle class="draft" cx="320.0" cy="75.0" r="4"/><circle class="draft" cx="338.4" cy="75.0" r="4"/><circle class="draft" cx="356.8" cy="75.0" r="4"/><circle class="draft" cx="375.2" cy="75.0" r="4"/><circle class="draft" cx="393.6" cy="75.0" r="4"/><circle class="draft" cx="412.0" cy="75.0" r="4"/><circle class="draft" cx="430.4" cy="75.0" r="4"/><circle class="draft" cx="448.8" cy="75.0" r="4"/><circle class="draft" cx="467.2" cy="75.0" r="4"/></svg><p class="vg-key label"><i style="--c:var(--lime)"></i>Final: up and down, about four swings a second</p><svg viewBox="0 0 480 172" data-x0="44" data-dx="18.4" role="img" aria-label="Final: up and down, about four swings a second. The largest offset is 8.0 pixels."><line class="g" x1="44" x2="467.2" y1="19.0" y2="19.0"/><text x="36" y="23.0" text-anchor="end">+8</text><line class="z" x1="44" x2="467.2" y1="75.0" y2="75.0"/><text x="36" y="79.0" text-anchor="end">0</text><line class="g" x1="44" x2="467.2" y1="131.0" y2="131.0"/><text x="36" y="135.0" text-anchor="end">-8</text><text x="80.8" y="164" text-anchor="middle">hit</text><text x="301.6" y="164" text-anchor="middle">½ s</text><text x="467.2" y="164" text-anchor="end">1 s</text><line class="cross" y1="0" y2="150"/><path class="ln final" d="M44.0 75.0L62.4 75.0L80.8 75.0L99.2 114.2L117.6 29.5L136.0 19.0L154.4 65.2L172.8 103.7L191.2 100.9L209.6 74.3L228.0 58.2L246.4 63.8L264.8 77.8L283.2 84.1L301.6 79.2L320.0 72.2L338.4 70.1L356.8 73.6L375.2 77.1L393.6 77.1L412.0 75.0L430.4 73.6L448.8 74.3L467.2 75.0"/><circle class="final" cx="44.0" cy="75.0" r="4"/><circle class="final" cx="62.4" cy="75.0" r="4"/><circle class="final" cx="80.8" cy="75.0" r="4"/><circle class="final" cx="99.2" cy="114.2" r="4"/><circle class="final" cx="117.6" cy="29.5" r="4"/><circle class="final" cx="136.0" cy="19.0" r="4"/><circle class="final" cx="154.4" cy="65.2" r="4"/><circle class="final" cx="172.8" cy="103.7" r="4"/><circle class="final" cx="191.2" cy="100.9" r="4"/><circle class="final" cx="209.6" cy="74.3" r="4"/><circle class="final" cx="228.0" cy="58.2" r="4"/><circle class="final" cx="246.4" cy="63.8" r="4"/><circle class="final" cx="264.8" cy="77.8" r="4"/><circle class="final" cx="283.2" cy="84.1" r="4"/><circle class="final" cx="301.6" cy="79.2" r="4"/><circle class="final" cx="320.0" cy="72.2" r="4"/><circle class="final" cx="338.4" cy="70.1" r="4"/><circle class="final" cx="356.8" cy="73.6" r="4"/><circle class="final" cx="375.2" cy="77.1" r="4"/><circle class="final" cx="393.6" cy="77.1" r="4"/><circle class="final" cx="412.0" cy="75.0" r="4"/><circle class="final" cx="430.4" cy="73.6" r="4"/><circle class="final" cx="448.8" cy="74.3" r="4"/><circle class="final" cx="467.2" cy="75.0" r="4"/></svg></div><p class="vg-read label">One dot for each frame, from the motion code of each version.</p><details><summary class="label">All values</summary><div><table><thead><tr><th>Frame</th><th>First draft</th><th>Final</th></tr></thead><tbody><tr><td>664</td><td>+0.0 px</td><td>+0.0 px</td></tr><tr><td>665</td><td>+0.0 px</td><td>+0.0 px</td></tr><tr><td>666</td><td>+0.0 px</td><td>+0.0 px</td></tr><tr><td>667</td><td>-6.7 px</td><td>-5.6 px</td></tr><tr><td>668</td><td>+5.7 px</td><td>+6.5 px</td></tr><tr><td>669</td><td>-4.7 px</td><td>+8.0 px</td></tr><tr><td>670</td><td>+3.6 px</td><td>+1.4 px</td></tr><tr><td>671</td><td>-2.7 px</td><td>-4.1 px</td></tr><tr><td>672</td><td>+1.9 px</td><td>-3.7 px</td></tr><tr><td>673</td><td>-1.4 px</td><td>+0.1 px</td></tr><tr><td>674</td><td>+0.9 px</td><td>+2.4 px</td></tr><tr><td>675</td><td>-0.6 px</td><td>+1.6 px</td></tr><tr><td>676</td><td>+0.4 px</td><td>-0.4 px</td></tr><tr><td>677</td><td>-0.2 px</td><td>-1.3 px</td></tr><tr><td>678</td><td>+0.1 px</td><td>-0.6 px</td></tr><tr><td>679</td><td>+0.0 px</td><td>+0.4 px</td></tr><tr><td>680</td><td>+0.0 px</td><td>+0.7 px</td></tr><tr><td>681</td><td>+0.0 px</td><td>+0.2 px</td></tr><tr><td>682</td><td>+0.0 px</td><td>-0.3 px</td></tr><tr><td>683</td><td>+0.0 px</td><td>-0.3 px</td></tr><tr><td>684</td><td>+0.0 px</td><td>+0.0 px</td></tr><tr><td>685</td><td>+0.0 px</td><td>+0.2 px</td></tr><tr><td>686</td><td>+0.0 px</td><td>+0.1 px</td></tr><tr><td>687</td><td>+0.0 px</td><td>+0.0 px</td></tr></tbody></table></div></details></figure>
+            <div>
+              <div><p class="label">Cause</p><p>The shake ran at 11 and 13 swings a second. At 24 frames a second, 12 is the most that a film can show, so the picture jumped to the other side on almost every frame.</p></div>
+              <div><p class="label">Correction</p><p>The camera now gets one push in the direction of the hit. It swings back about four times a second and is almost still after half a second.</p></div>
+            </div>
+          </div>
+        </article>
+        <article class="vg-fault">
+          <div class="vg-fault-head">
+            <div><p class="label">Fault 12 · must</p><h3 class="pt-h3">The largest hit had the weakest frame</h3></div>
+            <p class="vg-said"><span class="label">The critic</span><q>the right 45% of the picture is empty black</q></p>
+          </div>
+          <figure class="pt-stage vg-cmp" data-a="600" data-n="100" data-hit="668">
+            <div class="pt-stage-bar"><span class="label">The quiet bar and the largest hit</span><span class="label num vg-cmp-f">Draft on the left, final on the right</span></div>
+            <div class="vg-cmp-view">
+              <video src="assets/shots/vg-hit.mp4" poster="assets/shots/vg-hit.webp" width="1920" height="540" controls muted loop playsinline preload="none" aria-label="Two clips side by side: the quiet bar of the music, then the hit with sunlight on the arms."></video>
+            </div>
+            <figcaption class="label vg-cap">4.2 seconds. The hit is at frame 666.</figcaption>
+          </figure>
+          <div class="vg-why">
+            <div><p class="label">Cause</p><p>In the quiet bar, the camera showed the arms in the dark, off to one side. The tops of the crests were outside the frame, and they were still outside when the hit came.</p></div>
+            <div><p class="label">Correction</p><p>The quiet bar is now one slow move toward the bronze face. The hit is a hard cut to the full arms in sunlight.</p></div>
+          </div>
+        </article>
+        <article class="vg-fault">
+          <div class="vg-fault-head">
+            <div><p class="label">Fault 21 · should</p><h3 class="pt-h3">An opening like a lamp switch</h3></div>
+            <p class="vg-said"><span class="label">The critic</span><q>The opening light is a lamp switch.</q></p>
+          </div>
+          <figure class="pt-stage">
+            <div class="pt-stage-bar"><span class="label">The first shot, three versions of its light</span><span class="label">The first hit is at 0.78 s</span></div>
+            <div class="vg-open">
+              <div class="head"><span class="n"></span><span class="label t">0.58 s</span><span class="label t">0.79 s</span><span class="label t">1.00 s</span><span class="label t">1.42 s</span><span class="label t">2.50 s</span></div>
+              <div><span class="label n">First draft</span><img src="assets/shots/vg-open-draft-14.webp" width="480" height="270" alt="First draft: the star shows before the hit, then the full picture is bright" loading="lazy" decoding="async"><img src="assets/shots/vg-open-draft-19.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><img src="assets/shots/vg-open-draft-24.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><img src="assets/shots/vg-open-draft-34.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><img src="assets/shots/vg-open-draft-60.webp" width="480" height="270" alt="" loading="lazy" decoding="async"></div>
+              <div><span class="label n">First correction</span><img src="assets/shots/vg-open-first-14.webp" width="480" height="270" alt="First correction: the picture is dark before the hit, then the full picture is bright" loading="lazy" decoding="async"><img src="assets/shots/vg-open-first-19.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><img src="assets/shots/vg-open-first-24.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><img src="assets/shots/vg-open-first-34.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><img src="assets/shots/vg-open-first-60.webp" width="480" height="270" alt="" loading="lazy" decoding="async"></div>
+              <div><span class="label n">Final</span><img src="assets/shots/vg-open-final-14.webp" width="480" height="270" alt="Final: a narrow light crosses the star from the left" loading="lazy" decoding="async"><img src="assets/shots/vg-open-final-19.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><img src="assets/shots/vg-open-final-24.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><img src="assets/shots/vg-open-final-34.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><img src="assets/shots/vg-open-final-60.webp" width="480" height="270" alt="" loading="lazy" decoding="async"></div>
+            </div>
+            <figcaption class="label vg-cap">These frames are straight from the renderer, before the color grade.</figcaption>
+          </figure>
+          <div class="vg-why">
+            <div><p class="label">Cause</p><p>A faint star showed before the first hit. On the hit, the full picture came up in two frames.</p><p>The first correction only made the start darker. The light still came on everywhere at once, and Claude saw it only when the first final frames came back.</p></div>
+            <div><p class="label">Correction</p><p>A narrow blade of light now enters from the left on the hit and crosses the star. The rest stays dark until the blade opens.</p><p>Those 90 frames were rendered again while the main render was still running.</p></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="pt-sec" id="all" aria-labelledby="h-all">
+      <div class="container">
+        <div class="rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="sec-head"><span class="label sh">04</span><span class="label sh">All 25</span><span class="label">Checked after the final render</span></div>
+        <div class="pt-intro">
+          <h2 id="h-all" class="pt-h2">14 fixed, 11 fixed in part, and one new fault</h2>
+          <p>The maker shouldn't grade its own work. For this page, a third Claude with no history compared the draft with the final film. It took the critic's list, looked at the same moments and measured what it could. These are its verdicts, shortened.</p>
+        </div>
+        <ol class="vg-list">
+          <li><span class="label num">01</span><span class="label pr">must</span><h3>Sparks start in the air beside the part</h3><span class="label vg-st p" data-m="◐">In part</span><p>They start on the outline of each lily and star. At the rim, a row of sparks still shows inside the pan.</p></li>
+          <li><span class="label num">02</span><span class="label pr">must</span><h3>Sparks look like flat orange sticks</h3><span class="label vg-st p" data-m="◐">In part</span><p>Thin gold needles in the wide shots. In the lily close-ups they are still flat strips with square ends.</p></li>
+          <li><span class="label num">03</span><span class="label pr">must</span><h3>Dust makes the leaves transparent</h3><span class="label vg-st y" data-m="●">Fixed</span><p>The leaves are solid, and they throw shadows.</p></li>
+          <li><span class="label num">04</span><span class="label pr">must</span><h3>The name is the weakest object in the last shot</h3><span class="label vg-st y" data-m="●">Fixed</span><p>A dark slab, no joint behind the letters, and a word that is 26% wider.</p></li>
+          <li><span class="label num">05</span><span class="label pr">must</span><h3>The name comes through the wall, before its hit</h3><span class="label vg-st y" data-m="●">Fixed</span><p>Gold writes it from left to right, and the last letter closes on the hit.</p></li>
+          <li><span class="label num">06</span><span class="label pr">must</span><h3>The small shield stalls before it lands</h3><span class="label vg-st y" data-m="●">Fixed</span><p>It speeds up into the hit.</p></li>
+          <li><span class="label num">07</span><span class="label pr">must</span><h3>The flash of the hit lights the front of the part</h3><span class="label vg-st y" data-m="●">Fixed</span><p>The gold stays dark. In the draft the picture jumped from a mean level of 50 to 77. Now it stays at 49.</p></li>
+          <li><span class="label num">08</span><span class="label pr">must</span><h3>The liquid gold is a neon tube</h3><span class="label vg-st y" data-m="●">Fixed</span><p>A thick drop leads, and the color cools. The line behind it is still a little flat.</p></li>
+          <li><span class="label num">09</span><span class="label pr">must</span><h3>Crest parts pass through each other</h3><span class="label vg-st y" data-m="●">Fixed</span><p>The star and the lily come from the front, and the tips of the horns no longer cross.</p></li>
+          <li><span class="label num">10</span><span class="label pr">must</span><h3>The helmets have no landing</h3><span class="label vg-st p" data-m="◐">In part</span><p>They hit one after the other now. A gap still shows under the collars, so nothing carries them.</p></li>
+          <li><span class="label num">11</span><span class="label pr">must</span><h3>The camera shake is a buzz</h3><span class="label vg-st y" data-m="●">Fixed</span><p>One kick and a damped return.</p></li>
+          <li><span class="label num">12</span><span class="label pr">must</span><h3>The largest hit is badly framed</h3><span class="label vg-st y" data-m="●">Fixed</span><p>The face fills the quiet bar, and the hit shows the full arms.</p></li>
+          <li><span class="label num">13</span><span class="label pr">should</span><h3>The head passes through a solid plate</h3><span class="label vg-st p" data-m="◐">In part</span><p>The plate glows now, but it stays flat, and the edge around the face is hard.</p></li>
+          <li><span class="label num">14</span><span class="label pr">should</span><h3>The wall doesn't react to the hits</h3><span class="label vg-st p" data-m="◐">In part</span><p>There are chips and a ring of dust, but no crack.</p></li>
+          <li><span class="label num">15</span><span class="label pr">should</span><h3>The energy stops after the leaves open</h3><span class="label vg-st p" data-m="◐">In part</span><p>The new close shot helps. The orbit after it and the last hold are still slow.</p></li>
+          <li><span class="label num">16</span><span class="label pr">should</span><h3>The first leaves hang in the air</h3><span class="label vg-st y" data-m="●">Fixed</span><p>They grow out from behind the shield and stay connected.</p></li>
+          <li><span class="label num">17</span><span class="label pr">should</span><h3>A milky haze on the enamel</h3><span class="label vg-st p" data-m="◐">In part</span><p>The red is richer, but half of one plate still goes pink for 0.7 seconds.</p></li>
+          <li><span class="label num">18</span><span class="label pr">should</span><h3>The low sweep is too bright and flat</h3><span class="label vg-st p" data-m="◐">In part</span><p>About 0.4 stops darker. The critic had asked for 0.7.</p></li>
+          <li><span class="label num">19</span><span class="label pr">should</span><h3>A grey blur opens the small-shield shot</h3><span class="label vg-st p" data-m="◐">In part</span><p>The blur is gold now, and it's larger.</p></li>
+          <li><span class="label num">20</span><span class="label pr">should</span><h3>A plate pops into the picture</h3><span class="label vg-st y" data-m="●">Fixed</span><p>The plates come in from outside the frame.</p></li>
+          <li><span class="label num">21</span><span class="label pr">should</span><h3>The opening light is a lamp switch</h3><span class="label vg-st y" data-m="●">Fixed</span><p>A band of light crosses the star for about 1.5 seconds.</p></li>
+          <li><span class="label num">22</span><span class="label pr">should</span><h3>The sound is thin on small speakers</h3><span class="label vg-st p" data-m="◐">In part</span><p>The large hits are stronger. The first 12 seconds are still almost silent on a phone.</p></li>
+          <li><span class="label num">23</span><span class="label pr">should</span><h3>The wall and the steel rim are soft</h3><span class="label vg-st p" data-m="◐">In part</span><p>The stone has grain now. The wall in moonlight is still soft.</p></li>
+          <li><span class="label num">24</span><span class="label pr">nice</span><h3>The corners of the rim are wrong</h3><span class="label vg-st y" data-m="●">Fixed</span><p>A domed rivet covers each corner.</p></li>
+          <li><span class="label num">25</span><span class="label pr">nice</span><h3>The star panels are flat</h3><span class="label vg-st y" data-m="●">Fixed</span><p>They have punch marks and patina.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="pt-sec" id="process" aria-labelledby="h-process">
+      <div class="container">
+        <div class="rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="sec-head"><span class="label sh">05</span><span class="label sh">The process</span><span class="label">What the critic could not see</span></div>
+        <h2 id="h-process" class="pt-h2 pt-h2--solo">Six mistakes behind the film</h2>
+        <ol class="vg-slips">
+          <li><p class="label">Request</p><h3>The wrong film got the first pass.</h3>
+            <p>I asked Claude to make <q>it</q> better. My message just before was about a different film, so Claude started on that one, and said so. I corrected it 45 minutes later.</p>
+            <p class="rule-now"><b>Now:</b> when a request can mean two films, Claude asks first. The other film did get a new version out of it.</p></li>
+          <li><p class="label">Render</p><h3>Four hours with no sign of life</h3>
+            <p>The final render was 2,160 frames for the two formats. Forty minutes in, I had to ask how it was going.</p>
+            <p class="rule-now"><b>Now:</b> every long job prints one line a minute. This is a real one. The film was complete at 19:57, so the first estimate was 45 minutes short.</p>
+            <pre class="pt-code">16:44:18 | 16:9: 368 of 1080 (34%) | 9:16: 0 of 1080 (0%) | 4.9 s per frame | about 2 h 27 min left, end at 19:12 | GPU 89%, 14.3 of 24 GB, 73 °C</pre></li>
+          <li><p class="label">Render</p><h3>124,000 lamps that nobody placed</h3>
+            <p>The frames were slow. A profile showed that Blender treated every glowing triangle in the sparks and the liquid gold as a lamp, even when it was cold. The save of each picture also took almost a second.</p>
+            <p class="rule-now"><b>Now:</b> those materials are not lamps, and each picture goes to a local disk first.</p></li>
+          <li><p class="label">Tests</p><h3>A test that showed old pictures</h3>
+            <p>The test script skips a frame that already exists, so a long render can continue after a stop. In a test folder that meant the picture from before the change.</p>
+            <p class="rule-now"><b>Now:</b> each test gets a new folder.</p></li>
+          <li><p class="label">Tools</p><h3>65 frames lost in silence</h3>
+            <p>In version 1, one ffmpeg option cut the last 65 frames from the end. The file still said that it was 45.0 seconds long.</p>
+            <p class="rule-now"><b>Now:</b> the script counts the frames of the finished file and stops if one is missing.</p></li>
+          <li><p class="label">Review</p><h3>A fault that came back</h3>
+            <p>The lamp switch in the opening was on the critic's list, and the second pass had already changed that shot. The first final frames still showed the jump.</p>
+            <p class="rule-now"><b>Now:</b> a correction is checked on the exact frames that showed the fault.</p></li>
+        </ol>
+        <p class="label vg-days">The two days</p>
+        <ol class="pt-time">
+          <li><span class="label num">Dec 21, 5:10 pm</span><p><b>First message.</b> One picture, and a request for real 3D geometry.</p></li>
+          <li><span class="label num">9:17 pm</span><p><b>The arms are done.</b> Five versions later, I ask for a film.</p></li>
+          <li><span class="label num">11:29 pm</span><p><b>Version 1.</b> 45 seconds on a dark plaster wall. The vertical cut follows in the morning.</p></li>
+          <li><span class="label num">Dec 22, 12:54 pm</span><p><b>Version 2 starts.</b> A stone wall, moonlight and then sunlight, liquid gold, and leaves that unroll.</p></li>
+          <li><span class="label num">2:51 pm</span><p><b>The first draft goes to the critic.</b> The 25 faults are back before 3 pm.</p></li>
+          <li><span class="label num">3:57 pm</span><p><b>The final render starts.</b> 2,160 frames in four hours on one RTX 3090.</p></li>
+          <li><span class="label num">8:08 pm</span><p><b>Both formats are online.</b></p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="pt-sec" id="status" aria-labelledby="h-status">
+      <div class="container">
+        <div class="rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="sec-head"><span class="label sh">06</span><span class="label sh">Where it stands</span><span class="label">December 21 and 22, 2026</span></div>
+        <div class="pt-intro">
+          <h2 id="h-status" class="pt-h2">What is still weak in the final film</h2>
+          <p>The second review also ranked what is left. These four came out on top, and the film is online with all of them.</p>
+        </div>
+        <ol class="vg-weak">
+          <li>
+            <img src="assets/shots/vg-weak-head.webp" width="960" height="540" alt="Frame 426: a nose and a brow come through a flat orange shape on the gold plate." loading="lazy" decoding="async">
+            <div><p class="label">Frame 426</p><h3>The birth of the head</h3><p>The heat is one flat shape with a bright edge, like a selection in an image editor. The engraving stays on top of the face.</p></div>
+          </li>
+          <li>
+            <img src="assets/shots/vg-weak-spark.webp" width="960" height="540" alt="Frame 470: wide, flat, square sparks in front of a gold lily." loading="lazy" decoding="async">
+            <div><p class="label">Frame 470</p><h3>Paper sparks at the lilies</h3><p>They are too wide for a camera this close, and they hide the lily that just landed.</p></div>
+          </li>
+          <li>
+            <div class="vg-pair"><img src="assets/shots/vg-weak-pop-a.webp" width="640" height="720" alt="Frame 378: the large shield with nothing in front of it." loading="lazy" decoding="async"><img src="assets/shots/vg-weak-pop-b.webp" width="640" height="720" alt="Frame 379: a large blurred gold shape covers the left side of the shield." loading="lazy" decoding="async"></div>
+            <div><p class="label">Frames 378 and 379 · new</p><h3>The small shield pops in</h3><p>The second pass made its fall 0.12 seconds shorter, so the shield now starts one frame after the cut. The critic had flagged the same kind of error on a plate.</p></div>
+          </li>
+          <li>
+            <img src="assets/shots/vg-weak-helm.webp" width="960" height="540" alt="Frame 552: two helmets above the shield, with sparks under a collar that touches nothing." loading="lazy" decoding="async">
+            <div><p class="label">Frame 552</p><h3>Helmets that rest on nothing</h3><p>They stop above the shield, and the sparks leave a collar that touches nothing.</p></div>
+          </li>
+        </ol>
+        <div class="pt-callout vg-verdict">
+          <p class="label">The second verdict</p>
+          <p class="pt-callout-t"><q>the second pass removed most of what looked amateur</q></p>
+          <p>It put the models, the metals, the leaves, the face shots and the last picture near top level. The four faults above still keep the film below the best title sequences.</p>
+        </div>
+        <div class="dr-stack pt-stack">
+          <span>Claude Code</span><span>Opus 5.6</span><span>Python</span><span>NumPy</span><span>Blender Cycles</span><span>ffmpeg</span><span>ElevenLabs</span><span>Nano Banana Pro</span><span>Hunyuan 3D</span><span>RTX 3090</span>
+        </div>
+        <a class="pt-backlink" href="./"><span aria-hidden="true">←</span> Jon von Gillern</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container">
+      <p class="f-l label">© 2026 Jon von Gillern</p>
+      <p class="f-r label">Set in Geist and Geist Mono · The name in the film is set in Manufacturing Consent</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/von-gillern.min.js?v=8307b06946"></script>
+</body>
+</html>
